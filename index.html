@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agata Sitko | Product Design Portfolio</title>
+<meta name="description" content="Product design portfolio of Agata Sitko, Product Design and Innovation student at Aston University, seeking a 12-month industrial placement from June 2027.">
+<meta name="author" content="Agata Sitko">
+<meta name="theme-color" content="#202428">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/touchicon.png">
+<style>
+@font-face { font-family: "Kaushan Script"; src: url(assets/kaushan_400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url(assets/poppins_400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url(assets/poppins_600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+:root {
+  --bg: #F3F2F2;
+  --text: #202428;
+  --accent: #C87830;
+  --accent-text: #965A24;
+  --support: #E6E4E2;
+  --support-dark: #494B51;
+  --line: #CBC4BF;
+  --ink: #202428;
+
+  --font-script: "Kaushan Script", "Segoe Script", "Snell Roundhand", "Brush Script MT", cursive;
+  --font-body: "Poppins", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --fs-hero: clamp(3.25rem, 9vw, 7.5rem);
+  --fs-h2: clamp(2.5rem, 5.5vw, 4.25rem);
+  --fs-h3: 1.375rem;
+  --fs-lede: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 48px;
+  --s5: 96px;
+
+  --rail: 76px;
+  --max: 1120px;
+  --measure: 62ch;
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: url(assets/paper.webp);
+  background-size: 1296px auto;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4 { margin: 0; font-weight: 400; }
+h1, h2 { font-family: var(--font-script); line-height: 1.05; text-wrap: balance; }
+h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; margin-bottom: var(--s1); }
+h4 { font-size: var(--fs-body); font-weight: 600; margin-bottom: 4px; }
+p { margin: 0 0 var(--s2); max-width: var(--measure); }
+ul, ol { margin: 0 0 var(--s2); padding-left: 1.25em; max-width: var(--measure); }
+li { margin-bottom: 4px; }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+.dark :focus-visible { outline-color: #F3F2F2; }
+
+.skip { position: absolute; left: var(--s2); top: -100px; z-index: 50; background: var(--text); color: var(--bg); padding: var(--s1) var(--s2); border-radius: var(--radius); }
+.skip:focus { top: var(--s2); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: var(--s1) var(--s3); border-radius: 999px;
+  font: 600 var(--fs-body)/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+  border: 1.5px solid currentColor; background: transparent; transition: background-color .2s, color .2s;
+}
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--text); }
+.btn-primary:hover { background: #F3F2F2; border-color: #F3F2F2; color: var(--text); }
+.btn-ghost { color: #F3F2F2; }
+.btn-ghost:hover { background: #F3F2F2; color: var(--text); }
+.btn-ink { color: var(--text); }
+.btn-ink:hover { background: var(--text); color: var(--bg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.hero {
+  position: relative; overflow: hidden; color: #F3F2F2; background: var(--ink);
+  min-height: 92vh; display: grid; align-items: center; padding: var(--s5) 0 var(--s5) var(--rail);
+}
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s4); align-items: center; width: 100%; }
+.hero h1 { font-size: var(--fs-hero); margin-bottom: var(--s3); }
+.hero p { font-size: var(--fs-lede); max-width: 34ch; margin-bottom: var(--s1); }
+.hero .placement { font-weight: 600; margin-bottom: var(--s4); }
+.hero-art { position: relative; justify-self: center; }
+.hero-art .splash { position: absolute; left: -12%; top: -18%; width: 34%; opacity: .9; }
+.hero-art .model { position: relative; }
+.hero-video {
+  display: block; width: 120%; max-width: none; margin: 0 -10%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.hero-art:has(.hero-video) .hero-still { display: none; }
+.hero-pause {
+  position: absolute; z-index: 2; left: var(--s1); bottom: var(--s1); width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font: inherit; font-size: var(--fs-small); line-height: 1; cursor: pointer;
+  color: #F3F2F2; background: rgba(32, 36, 40, .7); border: 1px solid rgba(243, 242, 242, .6);
+}
+.hero-pause:hover { background: var(--accent); color: var(--text); border-color: var(--accent); }
+.hero-pause:focus-visible { border-radius: 50%; }
+.scroll-cue { position: absolute; bottom: var(--s2); left: 50%; transform: translateX(-50%); color: #F3F2F2; font-size: var(--fs-small); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+
+.rail {
+  position: fixed; z-index: 20; top: 0; left: 0; bottom: 0; width: var(--rail);
+  background: var(--support); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; padding: var(--s2) 0; overflow-y: auto; scrollbar-width: none;
+}
+.rail .mono { font-family: var(--font-script); font-size: 1.75rem; color: var(--text); text-decoration: none; min-height: 44px; display: flex; align-items: center; margin-bottom: var(--s1); }
+.rail ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 0; max-width: none; }
+.rail li { margin: 0; }
+.rail li a {
+  display: block; writing-mode: vertical-rl; transform: rotate(180deg);
+  padding: 10px 14px; min-width: 44px; font-size: 0.8125rem; color: var(--support-dark);
+  text-decoration: none; border-radius: 999px; white-space: nowrap;
+}
+.rail li a:hover { color: var(--text); background: var(--bg); }
+body:has(#about:target) .rail a[href="#about"],
+body:has(#skills:target) .rail a[href="#skills"],
+body:has(#mantasieve:target) .rail a[href="#mantasieve"],
+body:has(#speaker:target) .rail a[href="#speaker"],
+body:has(#chassis:target) .rail a[href="#chassis"],
+body:has(#lamp-post:target) .rail a[href="#lamp-post"],
+body:has(#moulding:target) .rail a[href="#moulding"],
+body:has(#cad:target) .rail a[href="#cad"],
+body:has(#models:target) .rail a[href="#models"],
+body:has(#contact:target) .rail a[href="#contact"] { color: var(--text); background: var(--accent); }
+
+main, .site-footer { margin-left: var(--rail); }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--s4); }
+section { scroll-margin-top: var(--s2); }
+.section { padding: var(--s5) 0; }
+.section-title { font-size: var(--fs-h2); margin-bottom: var(--s4); }
+.center { text-align: center; }
+.center p { margin-left: auto; margin-right: auto; }
+.lede { font-size: var(--fs-lede); }
+
+.about { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--s4); align-items: start; }
+.facts { list-style: none; padding: 0; font-family: var(--font-script); font-size: var(--fs-h3); color: var(--support-dark); line-height: 1.5; }
+.meta { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--s2); margin: var(--s3) 0; max-width: var(--measure); }
+.meta dt { font-weight: 600; } .meta dd { margin: 0; }
+.photo-spot { min-height: 440px; border: 2px dashed var(--line); border-radius: var(--radius); }
+
+.bring { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4) var(--s3); }
+.bring figure { margin: 0; }
+.bring .pic { height: 170px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: var(--s2); }
+.bring .pic img { max-height: 170px; width: auto; }
+.bring p { margin: 0; }
+.bring .tools { color: var(--accent-text); font-weight: 600; margin-top: var(--s1); }
+img.ink { mix-blend-mode: multiply; }
+
+.glance { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s4) var(--s3); }
+.glance a { display: block; height: 100%; color: inherit; text-decoration: none; border-radius: var(--radius); }
+.glance .pic { height: 150px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: var(--s2); }
+.glance .pic img { max-height: 150px; width: auto; }
+.glance .kicker { margin: 0 0 4px; font-size: var(--fs-small); color: var(--accent-text); font-weight: 600; }
+.glance h3 { margin: 0 0 var(--s1); }
+.glance p { margin: 0; font-size: var(--fs-small); }
+.glance a:hover h3 { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .glance .pic img { transition: transform .25s ease; }
+  .glance a:hover .pic img, .glance a:focus-visible .pic img { transform: translateY(-6px); }
+}
+
+.project { padding-bottom: var(--s5); }
+.banner { position: relative; color: #F3F2F2; background: var(--ink); padding: var(--s5) 0; }
+.banner .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: center; }
+.banner .art { justify-self: center; }
+.banner .art img.photo { border-radius: var(--radius); }
+.kicker { font-weight: 600; letter-spacing: .02em; margin-bottom: var(--s1); }
+.banner h2 { font-size: var(--fs-h2); margin-bottom: var(--s3); }
+.banner .lede { max-width: 44ch; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); margin: var(--s3) 0 0; border-top: 1px solid rgba(243,242,242,.5); max-width: 460px; }
+.stats div { display: flex; flex-direction: column-reverse; padding: var(--s2) var(--s2) var(--s2) 0; border-bottom: 1px solid rgba(243,242,242,.5); }
+.stats dt { font-size: var(--fs-body); }
+.stats dd { margin: 0; font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; }
+
+.block { margin-top: var(--s5); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: center; margin-top: var(--s5); }
+.row > * { min-width: 0; }
+.row.flip > :first-child { order: 2; }
+.row img, .wide img, .grid img { border-radius: var(--radius); }
+img.cut { border-radius: 0 !important; }
+.wide { margin: var(--s5) 0 0; }
+.wide img { margin: 0 auto; }
+figure { margin: 0; }
+figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: var(--s1); max-width: var(--measure); }
+.center figcaption { margin-left: auto; margin-right: auto; }
+.grid { display: grid; gap: var(--s3); align-items: center; justify-items: center; margin-top: var(--s3); }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.steps { list-style: none; padding: 0; counter-reset: step; max-width: none; display: grid; gap: var(--s3); }
+.steps > li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; gap: var(--s2); margin: 0; }
+.steps > li::before { content: counter(step); font-family: var(--font-script); font-size: 2.25rem; line-height: 1; color: var(--accent-text); }
+.steps ul { margin-top: var(--s1); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s3); }
+.pair > div { min-width: 0; }
+
+.model3d { margin: var(--s5) auto 0; max-width: 760px; text-align: center; }
+.stage { position: relative; width: 100%; max-width: 640px; aspect-ratio: 4 / 3; margin: 0 auto; }
+.spin { position: absolute; inset: 0; display: block; }
+.spin[hidden], .model3d canvas[hidden], .model-ui[hidden] { display: none; }
+.frames { position: absolute; inset: 0; background-size: 2400% 100%; background-repeat: no-repeat; background-position: 0 0; animation: turn 7s steps(24) infinite; }
+.spin span { position: absolute; top: 0; bottom: 0; width: calc(100% / 24); }
+.spin:has(span:nth-of-type(1):hover) .frames { animation: none; background-position: 0.0000% 0; }
+.spin:has(span:nth-of-type(2):hover) .frames { animation: none; background-position: 4.3478% 0; }
+.spin:has(span:nth-of-type(3):hover) .frames { animation: none; background-position: 8.6957% 0; }
+.spin:has(span:nth-of-type(4):hover) .frames { animation: none; background-position: 13.0435% 0; }
+.spin:has(span:nth-of-type(5):hover) .frames { animation: none; background-position: 17.3913% 0; }
+.spin:has(span:nth-of-type(6):hover) .frames { animation: none; background-position: 21.7391% 0; }
+.spin:has(span:nth-of-type(7):hover) .frames { animation: none; background-position: 26.0870% 0; }
+.spin:has(span:nth-of-type(8):hover) .frames { animation: none; background-position: 30.4348% 0; }
+.spin:has(span:nth-of-type(9):hover) .frames { animation: none; background-position: 34.7826% 0; }
+.spin:has(span:nth-of-type(10):hover) .frames { animation: none; background-position: 39.1304% 0; }
+.spin:has(span:nth-of-type(11):hover) .frames { animation: none; background-position: 43.4783% 0; }
+.spin:has(span:nth-of-type(12):hover) .frames { animation: none; background-position: 47.8261% 0; }
+.spin:has(span:nth-of-type(13):hover) .frames { animation: none; background-position: 52.1739% 0; }
+.spin:has(span:nth-of-type(14):hover) .frames { animation: none; background-position: 56.5217% 0; }
+.spin:has(span:nth-of-type(15):hover) .frames { animation: none; background-position: 60.8696% 0; }
+.spin:has(span:nth-of-type(16):hover) .frames { animation: none; background-position: 65.2174% 0; }
+.spin:has(span:nth-of-type(17):hover) .frames { animation: none; background-position: 69.5652% 0; }
+.spin:has(span:nth-of-type(18):hover) .frames { animation: none; background-position: 73.9130% 0; }
+.spin:has(span:nth-of-type(19):hover) .frames { animation: none; background-position: 78.2609% 0; }
+.spin:has(span:nth-of-type(20):hover) .frames { animation: none; background-position: 82.6087% 0; }
+.spin:has(span:nth-of-type(21):hover) .frames { animation: none; background-position: 86.9565% 0; }
+.spin:has(span:nth-of-type(22):hover) .frames { animation: none; background-position: 91.3043% 0; }
+.spin:has(span:nth-of-type(23):hover) .frames { animation: none; background-position: 95.6522% 0; }
+.spin:has(span:nth-of-type(24):hover) .frames { animation: none; background-position: 100.0000% 0; }
+@keyframes turn { to { background-position: 104.3478% 0; } }
+.model3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; border-radius: var(--radius); }
+.model3d canvas.grabbing { cursor: grabbing; }
+.model-ui { display: flex; gap: var(--s1); justify-content: center; align-items: center; flex-wrap: wrap; margin-top: var(--s2); }
+.model-ui .btn { min-width: 48px; padding: var(--s1) var(--s2); }
+.model3d figcaption { margin: var(--s2) auto 0; }
+.model3d .hint-live { display: none; }
+.model3d.live .hint-live { display: inline; }
+.model3d.live .hint-static { display: none; }
+
+.skills { margin-top: var(--s4); }
+.skills h3 { font-family: var(--font-script); font-weight: 400; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s1); max-width: none; }
+.tags li { border: 1.5px solid var(--accent); color: var(--accent-text); border-radius: 999px; padding: 4px var(--s2); font-weight: 600; margin: 0; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4) var(--s3); align-items: end; justify-items: center; }
+.gallery img { max-height: 260px; width: auto; }
+
+.site-footer { position: relative; overflow: hidden; color: #F3F2F2; background: var(--ink); padding: var(--s5) 0; }
+.site-footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s4); align-items: center; }
+.site-footer h2 { font-size: var(--fs-h2); margin-bottom: var(--s3); }
+.site-footer .actions { margin: var(--s4) 0 var(--s3); }
+.site-footer a.mail { color: #F3F2F2; display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer small { display: block; margin-top: var(--s4); font-size: var(--fs-small); }
+.site-footer .bottle { max-height: 420px; width: auto; justify-self: center; }
+
+.to-top { position: fixed; right: var(--s3); bottom: var(--s3); z-index: 30; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-size: 1.25rem; background: var(--text); color: var(--bg); border: 2px solid var(--bg); }
+.to-top:hover { background: var(--accent); color: var(--text); }
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rail { animation: rail-in linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+    .to-top { animation: fade-in linear both; animation-timeline: scroll(root); animation-range: 80vh 110vh; }
+    .hero .wrap { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .banner { animation: pull-out linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .banner .copy { animation: slide-text linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+    .drift { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  }
+}
+.rail:focus-within { animation: none !important; transform: none; }
+@keyframes rail-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@keyframes lift { to { transform: translateY(-14vh); opacity: .25; } }
+@keyframes pull-out { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes slide-text { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes drift { from { transform: translateY(36px) rotate(-2deg); } to { transform: translateY(-36px) rotate(2deg); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .frames { animation: none; }
+  .hero-video, .hero-pause { display: none; }
+  .hero-art:has(.hero-video) .hero-still { display: block; }
+}
+
+@media (max-width: 960px) {
+  .bring, .g4 { grid-template-columns: repeat(2, 1fr); }
+  .glance { grid-template-columns: repeat(3, 1fr); }
+  .hero .wrap, .banner .wrap, .site-footer .wrap { grid-template-columns: 1fr; }
+  .hero-art { max-width: 520px; }
+  .hero-video { width: 100%; margin: 0; }
+}
+@media (max-width: 760px) {
+  :root { --rail: 0px; }
+  .wrap { padding: 0 var(--s3); }
+  .rail { right: 0; bottom: auto; width: auto; height: 56px; flex-direction: row; padding: 0 var(--s1); border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; }
+  .rail .mono { margin: 0 var(--s1) 0 4px; font-size: 1.5rem; }
+  .rail ul { flex-direction: row; }
+  .rail li a { writing-mode: horizontal-tb; transform: none; padding: 12px 10px; }
+  section { scroll-margin-top: 64px; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) { .rail { animation-name: bar-in; } }
+  }
+  .hero { min-height: 0; padding-top: 112px; }
+  .about, .row, .pair, .g2, .g3 { grid-template-columns: 1fr; }
+  .row { gap: var(--s3); margin-top: var(--s4); }
+  .row.flip > :first-child { order: 0; }
+  .block, .wide, .model3d { margin-top: var(--s4); }
+  .photo-spot { min-height: 280px; }
+  .banner { padding: var(--s4) 0; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .glance { grid-template-columns: repeat(2, 1fr); gap: var(--s4) var(--s2); }
+  .glance .pic { height: 120px; }
+  .glance .pic img { max-height: 120px; }
+  .gallery img { max-height: 180px; }
+  .steps > li { grid-template-columns: 40px 1fr; }
+  .to-top { right: var(--s2); bottom: var(--s2); }
+}
+@keyframes bar-in { from { transform: translateY(-100%); } to { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero dark" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Agata Sitko</h1>
+      <p>Product Design and Innovation student (BEng) at Aston University, Birmingham</p>
+      <p class="placement">Seeking a 12-month industrial placement from June 2027</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:agata.sitko.m@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/agata-sitko-09a31b41a/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn-ghost" href="assets/Agata_Sitko_CV.pdf" download="Agata_Sitko_CV.pdf" type="application/pdf">Download CV (PDF)</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="assets/splash.webp" width="352" height="737" class="splash cut" alt="">
+      <video class="model hero-video" autoplay muted loop playsinline preload="auto" width="960" height="720" poster="assets/hero_poster.webp" aria-label="MantaSieve, my manta-ray-inspired underwater robot, shown from each angle of my final renders with close-ups of its thrusters, vent panel, top dome and intake">
+        <source src="assets/hero_loop.mp4" type="video/mp4">
+      </video>
+      <img src="assets/hero.webp" width="802" height="605" class="model cut hero-still" alt="Render of MantaSieve, my manta-ray-inspired underwater robot">
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about">See my work ↓</a>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <a class="mono" href="#top" aria-label="Back to top">AS</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#mantasieve">MantaSieve</a></li>
+    <li><a href="#speaker">Speaker</a></li>
+    <li><a href="#chassis">Chassis</a></li>
+    <li><a href="#lamp-post">Lamp post</a></li>
+    <li><a href="#moulding">Moulding</a></li>
+    <li><a href="#cad">CAD</a></li>
+    <li><a href="#models">Models</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div class="reveal">
+      <h2 class="section-title" id="about-title">Hi, I'm Agata</h2>
+      <p class="lede">I'm a second-year Product Design student at Aston University who enjoys the process of developing an idea from sketches to prototypes, and then into CAD models.</p>
+      <p>I'm seeking a placement year where I can apply CAD modelling, technical drawing and design-for-manufacture skills to real products. I came to engineering through a strong combination of art, maths and physics, and I enjoy the process in which an idea becomes a reality and turns into something that can be manufactured.</p>
+      <dl class="meta">
+        <dt>Course</dt><dd>BEng Product Design and Innovation</dd>
+        <dt>University</dt><dd>Aston University, Birmingham</dd>
+      </dl>
+      <h3>Fun facts about me</h3>
+      <ul class="facts">
+        <li>I was born in Poland</li>
+        <li>I love my pets</li>
+        <li>I love nature and travel, but the beach is my favourite</li>
+        <li>I'm passionate about art</li>
+      </ul>
+      <a class="btn btn-ink" href="mailto:agata.sitko.m@gmail.com">agata.sitko.m@gmail.com</a>
+    </div>
+    <div class="photo-spot" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="work" class="section" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 class="section-title center" id="work-title">Selected projects</h2>
+    <ul class="glance">
+      <li><a href="#mantasieve">
+        <div class="pic"><img src="assets/thumb_manta.webp" width="360" height="272" class="cut" alt="" loading="lazy" decoding="async"></div>
+        <p class="kicker">Autonomous underwater robot</p>
+        <h3>MantaSieve</h3>
+        <p>A manta-ray-inspired robot designed to filter floating microplastics.</p>
+      </a></li>
+      <li><a href="#speaker">
+        <div class="pic"><img src="assets/thumb_speaker.webp" width="354" height="280" class="cut" alt="" loading="lazy" decoding="async"></div>
+        <p class="kicker">Product design</p>
+        <h3>Rugged speaker</h3>
+        <p>From research and sketches to CAD, renders and a 3D print.</p>
+      </a></li>
+      <li><a href="#chassis">
+        <div class="pic"><img src="assets/thumb_chassis.webp" width="210" height="280" class="cut" alt="" loading="lazy" decoding="async"></div>
+        <p class="kicker">Team project</p>
+        <h3>Racing chassis</h3>
+        <p>I led a team of 15 to build a full-size chassis that won first place.</p>
+      </a></li>
+      <li><a href="#lamp-post">
+        <div class="pic"><img src="assets/thumb_lamp.webp" width="218" height="280" class="cut" alt="" loading="lazy" decoding="async"></div>
+        <p class="kicker">Engineers Without Borders</p>
+        <h3>Smart lamp post</h3>
+        <p>An energy-saving lamp post for Ladywood, Birmingham, designed in six weeks.</p>
+      </a></li>
+      <li><a href="#moulding">
+        <div class="pic"><img src="assets/thumb_handle.webp" width="360" height="165" class="cut" alt="" loading="lazy" decoding="async"></div>
+        <p class="kicker">Design for manufacture</p>
+        <h3>Injection-moulded handle</h3>
+        <p>A mop handle redesigned for injection moulding in recycled ABS.</p>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 class="section-title center" id="skills-title">What I bring</h2>
+    <div class="bring">
+      <figure class="reveal">
+        <div class="pic"><img src="assets/sk2.webp" width="1101" height="615" class="ink" alt="My annotated sketches of rugged speaker concepts" loading="lazy" decoding="async"></div>
+        <h3>Sketching and ideation</h3>
+        <p>Annotated sketches to explore surfacing, part lines and silhouette before committing.</p>
+      </figure>
+      <figure class="reveal">
+        <div class="pic"><img src="assets/dryer.webp" width="900" height="495" class="cut" alt="My CAD surface model of a handheld product" loading="lazy" decoding="async"></div>
+        <h3>CAD and surfacing</h3>
+        <p>From surface models to assemblies with constraints.</p>
+        <p class="tools">Fusion 360, SolidWorks</p>
+      </figure>
+      <figure class="reveal">
+        <div class="pic"><img src="assets/clay.webp" width="506" height="418" class="cut" alt="My hand-shaped clay model" loading="lazy" decoding="async"></div>
+        <h3>Making and prototyping</h3>
+        <p>Foam, clay and timber models, 3D prints and a full-size chassis.</p>
+      </figure>
+      <figure class="reveal">
+        <div class="pic"><img src="assets/trophy.webp" width="197" height="230" class="cut" alt="The first-place trophy from the chassis race" loading="lazy" decoding="async"></div>
+        <h3>Leading teams</h3>
+        <p>Team leader for 15 peers on a 12-week build that won first place.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="mantasieve" class="project" aria-labelledby="manta-title">
+  <div class="banner dark">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">Autonomous underwater robot</p>
+        <h2 id="manta-title">MantaSieve</h2>
+        <p class="lede">The brief: design a robot or drone that solves a problem or performs a task. MantaSieve is my answer to floating microplastics.</p>
+        <dl class="stats">
+          <div><dt>Wingspan (concept)</dt><dd>1.8 m</dd></div>
+          <div><dt>Cruise speed</dt><dd>0.5 m/s</dd></div>
+          <div><dt>Particle size</dt><dd>0.1–5 mm</dd></div>
+          <div><dt>Power</dt><dd>Solar + battery</dd></div>
+        </dl>
+      </div>
+      <div class="art"><img src="assets/manta_views.webp" width="1264" height="676" class="cut drift" alt="Four views of MantaSieve: three-quarter, front, side and underside" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pair block">
+      <div class="reveal">
+        <h3>Context: microplastic collection</h3>
+        <p>Surface waters contained roughly 170–171 trillion floating microplastic particles by 2019, with accumulation rising sharply since 2005. Earlier estimates also placed floating microscopic plastic counts at around 51 trillion particles, weighing roughly 269,000 tons.</p>
+      </div>
+      <div class="reveal">
+        <h3>The concept</h3>
+        <p>MantaSieve is an autonomous underwater robot modelled on the manta ray, one of the ocean's most efficient filter feeders. Real mantas swim with their mouths open and use a structure of gill plates that sends water swirling past tiny particles, so food is concentrated without the gills clogging.</p>
+        <p>MantaSieve copies that idea. It glides slowly through the upper water column, where most floating microplastics collect, and separates particles from the water purely as a result of its forward motion.</p>
+      </div>
+    </div>
+    <div class="pair block">
+      <div class="reveal">
+        <h3>Inspiration</h3>
+        <ul>
+          <li>Organic, flowing movement</li>
+          <li>Rounded, curved shapes</li>
+          <li>Flows with the water</li>
+          <li>Oval-shaped open mouth that sucks water in</li>
+          <li>Simple kite-shaped body</li>
+          <li>Friendly, peaceful appearance</li>
+        </ul>
+        <p>A lot of my initial inspiration came from a piece of work where an orca was designed into a marine robot. I liked how the product mimics the appearance of an orca, so it wouldn't disturb or scare marine life. I wanted my design to be minimally invasive to marine life, so I based it on the appearance of a manta ray.</p>
+      </div>
+      <div class="reveal">
+        <h3>Development</h3>
+        <h4>Version 1</h4>
+        <ul>
+          <li>The curvature at the end point didn't work when offset. It created ruffling and I had to cut off the end.</li>
+          <li>Errors when planning the order of actions left me with a large gap between the offset layers, which was difficult to hide.</li>
+        </ul>
+        <h4>Version 2</h4>
+        <ul>
+          <li>My first attempt at flat wings rather than curved ones, but I got the overall shape and proportions wrong.</li>
+          <li>I used it to practise what I needed to do for the final version.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="wide reveal">
+      <img src="assets/storyboard.webp" width="1376" height="768" alt="Four-panel storyboard: deployment and patrol, steering and manoeuvrability, microplastic suction, and filtration on a continuous mission" loading="lazy" decoding="async">
+      <figcaption>Storyboard: how MantaSieve patrols, steers, takes in microplastics and keeps filtering.</figcaption>
+    </figure>
+    <figure class="wide reveal center">
+      <img src="assets/hero.webp" width="802" height="605" class="cut" alt="Final render of MantaSieve with carbon-fibre fins and a grey body" loading="lazy" decoding="async">
+      <figcaption>The final model.</figcaption>
+    </figure>
+    <div class="block">
+      <h3 class="center">Key features</h3>
+      <div class="grid g2">
+        <figure class="reveal"><img src="assets/feat_intake.webp" width="535" height="286" alt="Close-up of the front intake and propellers" loading="lazy" decoding="async"><figcaption>Intake and propellers</figcaption></figure>
+        <figure class="reveal"><img src="assets/feat_vent.webp" width="885" height="594" alt="Close-up of the mesh vent panel" loading="lazy" decoding="async"><figcaption>Vent panel</figcaption></figure>
+        <figure class="reveal"><img src="assets/feat_dome.webp" width="530" height="275" alt="Close-up of the glass dome on top of the body" loading="lazy" decoding="async"><figcaption>Top dome</figcaption></figure>
+        <figure class="reveal"><img src="assets/feat_fin.webp" width="557" height="276" alt="Close-up of a carbon-fibre panel with mesh" loading="lazy" decoding="async"><figcaption>Carbon-fibre panel</figcaption></figure>
+      </div>
+    </div>
+    <div class="skills">
+      <h3>Skills I used</h3>
+      <ul class="tags"><li>Biomimicry</li><li>Concept sketching</li><li>Surface modelling</li><li>Storyboarding</li><li>Rendering</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="speaker" class="project" aria-labelledby="speaker-title">
+  <div class="banner dark">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">Product design</p>
+        <h2 id="speaker-title">Rugged speaker</h2>
+        <p class="lede">During this project I learnt how to design a product from research to sketching, development, iterations, CAD, renders and a 3D print.</p>
+        <p>The brief was to design a speaker in either a rugged or streamlined style. I chose rugged, as I liked the look of a more durable and angular design.</p>
+      </div>
+      <div class="art"><img src="assets/spk_main.webp" width="957" height="756" class="cut drift" alt="Render of the triangular rugged speaker in grey with orange accents" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="block">
+      <h3>Research and sketches</h3>
+      <p>I explored the rugged theme by looking at the surfacing, part lines, silhouette and texture of existing rugged products, then had a go at sketching various ideas and inspiration I liked.</p>
+      <div class="grid g2">
+        <img src="assets/mood1.webp" width="690" height="437" class="reveal" alt="My research board of rugged products with annotations" loading="lazy" decoding="async">
+        <img src="assets/mood2.webp" width="670" height="437" class="reveal" alt="My research board of rugged surfacing and textures with notes" loading="lazy" decoding="async">
+        <img src="assets/sk2.webp" width="1101" height="615" class="reveal" alt="Pages of my rugged speaker sketches" loading="lazy" decoding="async">
+        <img src="assets/sk1.webp" width="826" height="461" class="reveal" alt="Helmet-inspired speaker sketches with notes such as too bulky" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="row">
+      <div class="reveal">
+        <h3>Ideation</h3>
+        <p>Once I had a good idea of what I wanted to do, I started to narrow down my ideas by exploring three concepts, and chose the one I thought portrayed my idea best.</p>
+      </div>
+      <img src="assets/sk3.webp" width="759" height="509" class="reveal" alt="Concept sketches with notes such as not rugged enough and too simple" loading="lazy" decoding="async">
+    </div>
+    <div class="block">
+      <h3>Development</h3>
+      <p>Once I'd decided on a design, I developed the idea further, trying out various surface appearances and part lines until I landed on a concept I liked.</p>
+      <div class="grid g2">
+        <img src="assets/spk_dev1.webp" width="840" height="628" class="reveal" alt="Development sketches: initial concept, second iteration and added details" loading="lazy" decoding="async">
+        <img src="assets/spk_dev2.webp" width="840" height="628" class="reveal" alt="Final design development with a red render and notes on part lines and vents" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="row flip">
+      <div class="reveal">
+        <h3>Internal components</h3>
+        <p>For this project we were fortunate enough to put together the internal components and connect all the wires ourselves. I found this very beneficial, as it helped me understand how the product actually works.</p>
+      </div>
+      <figure class="center"><img src="assets/spk_int.webp" width="228" height="333" class="cut drift" alt="The speaker's internal components wired up in a clear housing, shown from the front and the side, with the remote control" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="row">
+      <div class="reveal">
+        <h3>Physical and CAD model</h3>
+        <p>After understanding the internal components and the scale, we made physical models out of foam. This linked back to development, as I made some changes after the model. Finally, I built the CAD model in Fusion 360, including the internal components.</p>
+      </div>
+      <img src="assets/spk_cad.webp" width="402" height="231" class="reveal" alt="Fusion 360 CAD model of the speaker with the internal speakers and control panel" loading="lazy" decoding="async">
+    </div>
+    <div class="block">
+      <h3>Design choices</h3>
+      <div class="pair">
+        <p>Even though my model is relatively simple, that was my aim: I was trying to make a reliable, durable, strong product. Triangles are the symbol of stability, so I explored that idea, along with the kind of person who would need a sturdy speaker, such as builders or anyone with a hands-on job.</p>
+        <p>I chose a fairly plain colour scheme with orange accents scattered through it. Most rugged products use basic colours like black and grey, with one or two accent colours that draw your attention to different areas.</p>
+      </div>
+      <figure class="wide reveal center"><img src="assets/spk_views.webp" width="1203" height="798" class="cut" alt="Renders of the speaker from four angles" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="skills">
+      <h3>Skills I used</h3>
+      <ul class="tags"><li>Research</li><li>Form development</li><li>Foam modelling</li><li>Fusion 360</li><li>Rendering</li><li>3D printing</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="chassis" class="project" aria-labelledby="chassis-title">
+  <div class="banner dark">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">Team project</p>
+        <h2 id="chassis-title">Racing chassis</h2>
+        <p class="lede">We worked in teams for 12 weeks to design and build a one-person driven chassis.</p>
+        <p>This included truss analysis on the frame with sketches, documentation and research on materials and configurations, finalising design choices, multiple design reviews, prototyping and building the final car.</p>
+        <dl class="stats">
+          <div><dt>peers coordinated</dt><dd>15</dd></div>
+          <div><dt>weeks</dt><dd>12</dd></div>
+          <div><dt>scale prototype</dt><dd>1/5</dd></div>
+          <div><dt>in the campus race</dt><dd>1st</dd></div>
+        </dl>
+      </div>
+      <div class="art"><img src="assets/ch_team.webp" width="768" height="522" class="photo drift" alt="Our team and the finished chassis cars in front of the Aston letters on campus" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="row">
+      <div class="reveal">
+        <h3>Process overview</h3>
+        <ol>
+          <li>We began by learning about truss analysis and force diagrams, sustainability and aesthetics.</li>
+          <li>We designed our own truss structures, compared them to decide on a final design, and calculated the forces on each joint.</li>
+          <li>Once our dimensions were figured out, we designed custom fishplates for the connections where the standard ones wouldn't work.</li>
+        </ol>
+      </div>
+      <div class="grid g2"><img src="assets/ch_truss.webp" width="416" height="510" class="reveal" alt="My notebook page comparing three truss designs with force calculations" loading="lazy" decoding="async"><img src="assets/ch_draw.webp" width="278" height="426" class="reveal" alt="My hand-drawn sketch of the chassis frame" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="block">
+      <h3>Three design reviews</h3>
+      <ol class="steps">
+        <li class="reveal"><div><h4>Design review 1</h4><p>All our documentation and design were reviewed, and we made small changes based on the feedback. We created drawings for the general arrangement, focusing primarily on the back attachment and front suspension.</p></div></li>
+        <li class="reveal"><div><h4>Design review 2</h4><p>We produced general assembly drawings with side, top and back views, and built a 1/5 scale prototype from small wooden beams, with fishplates cut from metal sheet. This let us fix issues we came across, such as moving the front mounting beam for the steering, which was an accessibility issue. We also created hand-drawn technical drawings for each individual beam.</p></div></li>
+        <li class="reveal"><div><h4>Design review 3</h4><p>The final stage was planning our cuts on the timber by marking them out and checking them. Only then could we cut the timber to size and drill the holes for the beams and metal fishplates. We assembled the frame according to our assembly drawings, then attached the front and back attachments. Finally, we did safety checks to make sure the chassis was safe to use, as we were going to race them around our campus.</p></div></li>
+      </ol>
+      <div class="grid g2">
+        <img src="assets/ch_proto.webp" width="1104" height="621" class="reveal" alt="Our 1/5 scale chassis prototype on a cutting mat" loading="lazy" decoding="async">
+        <img src="assets/ch_build.webp" width="819" height="1092" class="cut reveal" alt="The full-size timber chassis frame during assembly, seen from above" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="block">
+      <h3>Skills and learning points</h3>
+      <div class="pair">
+        <div>
+          <p>I was appointed team leader, which was my most demanding position so far: I had to coordinate a group of 15 of my peers and remind them of tasks and deadlines. I developed my teamwork skills the most during this project, as I learnt the strengths and weaknesses of each individual and was able to allocate tasks accordingly.</p>
+          <p>Even though this module challenged me in many ways, it was enjoyable overall, especially seeing my team's sketches and prototype become a physical, full-sized drivable product.</p>
+        </div>
+        <div>
+          <p>During this module I learnt about management, adaptability, industry-standard engineering skills and learning from my mistakes. In the end we raced our cars around a track on our campus, and our team won first place.</p>
+          <img src="assets/trophy.webp" width="197" height="230" class="cut drift" alt="The first-place trophy" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <figure class="wide reveal center"><img src="assets/ch_aston.webp" width="842" height="277" alt="The chassis cars lined up in front of the Aston letters on race day" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="block">
+      <h3>Logbook</h3>
+      <p>For the whole project we kept a physical logbook to record our thought processes and all the work done. It's a physical record of my thinking, including self-evaluations throughout the module. Below are some examples, such as initial ideas and sketches of the assembly.</p>
+      <div class="grid g3">
+        <img src="assets/log1.webp" width="625" height="382" class="reveal" alt="Logbook spread with build photos and handwritten notes" loading="lazy" decoding="async">
+        <img src="assets/log2.webp" width="446" height="612" class="reveal" alt="Logbook page from a workshop session with photos of the frame" loading="lazy" decoding="async">
+        <img src="assets/log3.webp" width="457" height="613" class="reveal" alt="Logbook page explaining a design change with sketches and photos" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="skills">
+      <h3>Skills I used</h3>
+      <ul class="tags"><li>Truss analysis</li><li>Technical drawing</li><li>Prototyping</li><li>Team leadership</li><li>Adaptability</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="lamp-post" class="project" aria-labelledby="lamp-title">
+  <div class="banner dark">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">Group project for Engineers Without Borders</p>
+        <h2 id="lamp-title">Smart lamp post</h2>
+        <p class="lede">For the Engineering for People Design Challenge, we were tasked with designing a product to help the area of Ladywood, Birmingham, focusing primarily on saving energy and sustainability.</p>
+        <p>The project took only six weeks, and I learnt how design sprints work. Even though it challenged our group, we completed it and even went on to win an award for our idea.</p>
+      </div>
+      <div class="art"><img src="assets/lamp_cad.webp" width="460" height="592" class="cut drift" alt="CAD model of our tree-shaped smart lamp post" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="wide reveal center">
+      <img src="assets/lamp_head.webp" width="1403" height="387" alt="Introduction panel of our Smart Lamp Post group poster: context, problem, our solution and why it matters" loading="lazy" decoding="async">
+    </figure>
+    <div class="block">
+      <h3>Inside our group poster</h3>
+      <p>A closer view of different sections of our group poster, explaining our thought process and design choices.</p>
+      <div class="grid g4">
+        <img src="assets/lamp_ctx.webp" width="365" height="686" class="reveal" alt="Poster section: appreciation of context, covering social and environmental context" loading="lazy" decoding="async">
+        <img src="assets/lamp_reason.webp" width="311" height="867" class="reveal" alt="Poster section: design reasoning and iteration, with the CAD model and labelled design concept" loading="lazy" decoding="async">
+        <img src="assets/lamp_impl.webp" width="306" height="822" class="reveal" alt="Poster section: implementation and feasibility, impact, risks and life-cycle considerations" loading="lazy" decoding="async">
+        <img src="assets/lamp_night.webp" width="648" height="1320" class="reveal" alt="Visualisation of the smart lamp post on a street at night" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="skills">
+      <h3>Skills I used</h3>
+      <ul class="tags"><li>Design sprints</li><li>Sustainability</li><li>Research</li><li>Teamwork</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="moulding" class="project" aria-labelledby="moulding-title">
+  <div class="banner dark">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">Design for manufacture</p>
+        <h2 id="moulding-title">Injection-moulded handle</h2>
+        <p class="lede">For my manufacturing module, we redesigned a product for injection moulding using a sustainable alternative. I chose recycled ABS.</p>
+        <p>In this process, old post-consumer products are shredded and cleaned, then turned back into usable pellets.</p>
+      </div>
+      <div class="art"><img src="assets/handle.webp" width="307" height="434" class="cut drift" alt="CAD render of my curved mop handle with grip domes" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="row">
+      <div class="reveal">
+        <h3>Design changes</h3>
+        <p>The design changes I made were to the handle: I made it curved, and added domes to help with grip.</p>
+        <h3>What I learnt</h3>
+        <p>During this project I learnt a lot about materials (mainly polymers), injection moulding processes and manufacturing plans, as well as how to model plastic parts in Fusion 360.</p>
+      </div>
+      <img src="assets/handle2.webp" width="616" height="283" class="cut reveal" alt="CAD render of the inside of the handle showing the ribs and bosses" loading="lazy" decoding="async">
+    </div>
+    <div class="grid g2 block">
+      <img src="assets/draw1.webp" width="1005" height="647" class="reveal" alt="My technical drawing of the mop handle assembly with section view and parts list" loading="lazy" decoding="async">
+      <img src="assets/draw2.webp" width="806" height="522" class="reveal" alt="My technical drawing of the mop handle bottom face with dimensions" loading="lazy" decoding="async">
+    </div>
+    <div class="skills">
+      <h3>Skills I used</h3>
+      <ul class="tags"><li>Injection moulding</li><li>Polymers</li><li>Manufacturing plans</li><li>Technical drawing</li><li>Fusion 360</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="cad" class="section" aria-labelledby="cad-title">
+  <div class="wrap">
+    <h2 class="section-title center" id="cad-title">CAD skills</h2>
+    <p class="center reveal">My modelling software includes SolidWorks, which I used during my A-levels. My most complex A-level project was a full-sized V6 engine with moving pistons and rockers. These are some examples of my CAD work, from surface models to assemblies with constraints.</p>
+    <div class="gallery block">
+      <img src="assets/engine.webp" width="639" height="426" class="cut reveal" alt="My SolidWorks model of a V6 engine" loading="lazy" decoding="async">
+      <img src="assets/dryer.webp" width="900" height="495" class="cut reveal" alt="My surface model of a handheld product" loading="lazy" decoding="async">
+      <img src="assets/facet.webp" width="650" height="527" class="cut reveal" alt="My faceted surface model with geometric cut-outs" loading="lazy" decoding="async">
+      <img src="assets/clamp.webp" width="342" height="408" class="cut reveal" alt="My CAD assembly of a toggle clamp" loading="lazy" decoding="async">
+      <img src="assets/crank.webp" width="798" height="514" class="cut reveal" alt="My CAD assembly of a crank mechanism" loading="lazy" decoding="async">
+      <img src="assets/oilpan.webp" width="639" height="449" class="reveal" alt="My technical drawing of an oil pan" loading="lazy" decoding="async">
+      <img src="assets/bottle.webp" width="623" height="800" class="cut reveal" alt="My render of a glass bottle" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<section id="models" class="section" aria-labelledby="models-title">
+  <div class="wrap">
+    <h2 class="section-title center" id="models-title">Prototypes and models</h2>
+    <div class="gallery">
+      <img src="assets/box.webp" width="416" height="374" class="cut reveal" alt="Cardboard and foil prototype box" loading="lazy" decoding="async">
+      <img src="assets/clay.webp" width="506" height="418" class="cut reveal" alt="Hand-shaped clay model" loading="lazy" decoding="async">
+      <img src="assets/stand.webp" width="299" height="454" class="cut reveal" alt="Wooden stand model" loading="lazy" decoding="async">
+      <img src="assets/green.webp" width="257" height="344" class="cut reveal" alt="Green translucent moulded prototype" loading="lazy" decoding="async">
+      <img src="assets/red1.webp" width="177" height="306" class="cut reveal" alt="Red moulded part, side view" loading="lazy" decoding="async">
+      <img src="assets/red2.webp" width="195" height="239" class="cut reveal" alt="Red moulded part, front view" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="site-footer dark" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div>
+      <h2 id="contact-title">Thank you</h2>
+      <p>I'm available for a 12-month industrial placement from June 2027. I'd love to hear from you.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:agata.sitko.m@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/agata-sitko-09a31b41a/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn-ghost" href="assets/Agata_Sitko_CV.pdf" download="Agata_Sitko_CV.pdf" type="application/pdf">Download CV (PDF)</a>
+      </div>
+      <p><a class="mail" href="mailto:agata.sitko.m@gmail.com">agata.sitko.m@gmail.com</a></p>
+      <small>© 2026 Agata Sitko</small>
+    </div>
+    <img src="assets/bottle.webp" width="623" height="800" class="bottle cut drift" alt="" loading="lazy" decoding="async">
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Back to top">↑</a>
+<script>
+(function () {
+  var v = document.querySelector('.hero-video');
+  if (!v) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'hero-pause';
+  function label() { var p = v.paused; b.textContent = p ? '▶' : '❚❚'; b.setAttribute('aria-label', p ? 'Play animation' : 'Pause animation'); }
+  b.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
+  v.addEventListener('play', label); v.addEventListener('pause', label);
+  label(); v.parentNode.appendChild(b);
+})();
+</script>
+</body>
+</html>
