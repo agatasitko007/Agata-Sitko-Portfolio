@@ -61,7 +61,8 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 h1, .banner h2 { font-family: var(--font-script); line-height: 1.05; }   /* script only for my name and project titles */
-h1, h2 { text-wrap: balance; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
 h2 { font-weight: 600; line-height: 1.15; }
 h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; margin-bottom: var(--s1); }
 h4 { font-size: var(--fs-body); font-weight: 600; margin-bottom: 4px; }
@@ -75,6 +76,7 @@ a:hover { color: var(--text); }
 
 .skip { position: absolute; left: var(--s2); top: -100px; z-index: 50; background: var(--text); color: var(--bg); padding: var(--s1) var(--s2); border-radius: var(--radius); }
 .skip:focus { top: var(--s2); }
+.skip:hover, .skip:focus { color: var(--bg); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -126,6 +128,7 @@ a:hover { color: var(--text); }
 .center { text-align: center; }
 .center p { margin-left: auto; margin-right: auto; }
 .lede { font-size: var(--fs-lede); }
+.source { font-size: var(--fs-small); color: var(--support-dark); }
 
 .about > div { max-width: 65ch; }
 .meta { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--s2); margin: var(--s3) 0; max-width: var(--measure); }
@@ -163,7 +166,7 @@ a:hover { color: var(--text); }
 .v3d-tap span { padding: 12px var(--s3); border-radius: 999px; font: 600 var(--fs-small)/1 var(--font-body); color: var(--text); background: #F3F2F2; }
 .v3d-ui { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); margin-top: var(--s2); }
 .v3d-features, .v3d-zoom { display: flex; flex-wrap: wrap; gap: var(--s1); }
-.v3d-feature[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--text); }
+.v3d-feature[aria-pressed="true"], .v3d-feature[aria-pressed="true"]:hover { background: var(--accent); border-color: var(--accent); color: var(--text); }
 .viewer3d figcaption { margin-top: var(--s2); }
 
 /* The viewer as the hero image: transparent stage over the ink, compact controls under it */
@@ -177,6 +180,8 @@ a:hover { color: var(--text); }
 .hero .viewer3d figcaption { color: #D9D6D3; font-size: var(--fs-small); max-width: none; }
 .feature-link { font-weight: 600; }
 .v3d-pick { display: none; }
+.v3d-spin { min-width: 40px; padding: 4px 10px; }
+.v3d-zoom { flex-wrap: nowrap; }
 .v3d-select { min-height: 40px; padding: 0 40px 0 16px; border: 1px solid #F3F2F2; border-radius: 999px; font: 600 var(--fs-small)/1.2 var(--font-body);
   color: #F3F2F2; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F3F2F2' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center; appearance: none; cursor: pointer; }
 
@@ -187,6 +192,7 @@ a:hover { color: var(--text); }
 .glance .kicker { margin: 0 0 4px; font-size: var(--fs-small); color: var(--accent-text); font-weight: 600; }
 .glance h3 { margin: 0 0 var(--s1); }
 .glance p { margin: 0; font-size: var(--fs-small); }
+.glance .go { display: inline-block; margin-top: var(--s1); font-size: var(--fs-small); font-weight: 600; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .glance a:hover h3 { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   .glance .pic img { transition: transform .25s ease; }
@@ -197,7 +203,7 @@ a:hover { color: var(--text); }
 .banner { position: relative; color: #F3F2F2; background: var(--ink); padding: var(--s5) 0; }
 .banner .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: center; }
 .banner .art { justify-self: center; }
-.banner .art img.photo { border-radius: var(--radius); }
+.banner .art img.banner-tall { height: 480px; width: auto; max-width: 100%; object-fit: contain; }
 .kicker { font-weight: 600; letter-spacing: .02em; margin-bottom: var(--s1); }
 .banner h2 { font-size: var(--fs-h2); margin-bottom: var(--s3); }
 .banner .lede { max-width: 44ch; }
@@ -254,7 +260,7 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
 .skillset dd { margin: 0; }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4) var(--s3); align-items: end; justify-items: center; margin-top: var(--s3); }
 .gallery figure { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.gallery img { max-height: 260px; width: auto; }
+.gallery img { height: 240px; width: auto; max-width: 100%; object-fit: contain; }   /* fixed height reserves space before lazy load */
 .gallery figcaption { font-size: var(--fs-small); }
 
 /* Lamp post content from the group poster */
@@ -268,7 +274,7 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
 .parts { margin: 0; max-width: var(--measure); }
 .parts dt { font-weight: 600; margin-top: var(--s2); }
 .parts dd { margin: 0; }
-.night img { max-height: 560px; width: auto; margin: 0 auto; }
+.night img { height: 560px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
 .poster { max-width: 760px; }
 .poster img { border-radius: var(--radius); }
 
@@ -295,6 +301,8 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
 .site-footer h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: var(--s3); }
 .site-footer .actions { margin: var(--s4) 0 var(--s3); }
 .site-footer a.mail { color: #F3F2F2; display: inline-flex; align-items: center; min-height: 44px; }
+.mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); }
+.copy-status { font-size: var(--fs-small); color: #D9D6D3; }
 .site-footer small { display: block; margin-top: var(--s4); font-size: var(--fs-small); }
 
 .to-top { position: fixed; right: var(--s3); bottom: var(--s3); z-index: 30; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-size: 1.25rem; background: var(--text); color: var(--bg); border: 2px solid var(--bg); }
@@ -337,10 +345,13 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
   .topbar ul a { padding: 0 9px; font-size: var(--fs-small); }
   .hero { min-height: 0; padding-top: calc(var(--bar) + var(--s3)); }
   .row, .pair, .concepts, .skillset { grid-template-columns: 1fr; }
-  .g2, .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }   /* images can be enlarged, so two per row */
+  .g2, .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .night img { height: 440px; }
+  .banner .art img.banner-tall { height: 340px; }   /* images can be enlarged, so two per row */
   /* one row of 3D controls: feature picker + reset (pinch zooms) */
   .hero .v3d-features, .hero [data-act="in"], .hero [data-act="out"] { display: none; }
-  .hero .v3d-pick { display: block; }
+  .hero .v3d-pick { display: block; flex: 1; min-width: 0; }
+  .hero .v3d-select { width: 100%; }
   .hero .v3d-ui { flex-wrap: nowrap; align-items: center; }
   .row { gap: var(--s3); margin-top: var(--s4); }
   .row.flip > :first-child { order: 0; }
@@ -350,7 +361,7 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
   .glance { grid-template-columns: repeat(2, 1fr); gap: var(--s4) var(--s2); }
   .glance .pic { height: 120px; }
   .glance .pic img { max-height: 120px; }
-  .gallery img { max-height: 180px; }
+  .gallery img { height: 160px; }
   .steps > li { grid-template-columns: 40px 1fr; }
   .to-top { display: none; }   /* AS in the top bar goes back to the top on phones */
 }
@@ -417,6 +428,7 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
             </select>
           </label>
           <div class="v3d-zoom">
+            <button type="button" class="btn btn-ghost btn-sm v3d-spin" data-act="spin" aria-pressed="false" aria-label="Pause rotation">&#10074;&#10074;</button>
             <button type="button" class="btn btn-ghost btn-sm" data-act="out" aria-label="Zoom out">&minus;</button>
             <button type="button" class="btn btn-ghost btn-sm" data-act="in" aria-label="Zoom in">+</button>
             <button type="button" class="btn btn-ghost btn-sm" data-act="reset">Reset view</button>
@@ -456,30 +468,35 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
         <p class="kicker">Autonomous underwater robot</p>
         <h3>MantaSieve</h3>
         <p>A manta-ray-inspired robot designed to filter floating microplastics.</p>
+        <span class="go" aria-hidden="true">View project ↓</span>
       </a></li>
       <li><a href="#speaker">
         <div class="pic"><img src="assets/thumb_speaker.webp" width="354" height="280" class="cut" alt="" loading="lazy" decoding="async"></div>
         <p class="kicker">Product design</p>
         <h3>Rugged speaker</h3>
         <p>From research and sketches to CAD, renders and a 3D print.</p>
+        <span class="go" aria-hidden="true">View project ↓</span>
       </a></li>
       <li><a href="#chassis">
         <div class="pic"><img src="assets/thumb_chassis.webp" width="210" height="280" class="cut" alt="" loading="lazy" decoding="async"></div>
         <p class="kicker">Team project</p>
         <h3>Racing chassis</h3>
         <p>I led a team of 15 to build a full-size chassis that won first place.</p>
+        <span class="go" aria-hidden="true">View project ↓</span>
       </a></li>
       <li><a href="#lamp-post">
         <div class="pic"><img src="assets/thumb_lamp.webp" width="218" height="280" class="cut" alt="" loading="lazy" decoding="async"></div>
         <p class="kicker">Engineers Without Borders</p>
         <h3>Smart lamp post</h3>
         <p>An energy-saving lamp post for Ladywood, Birmingham, designed in six weeks.</p>
+        <span class="go" aria-hidden="true">View project ↓</span>
       </a></li>
       <li><a href="#moulding">
         <div class="pic"><img src="assets/thumb_handle.webp" width="360" height="165" class="cut" alt="" loading="lazy" decoding="async"></div>
         <p class="kicker">Design for manufacture</p>
         <h3>Injection-moulded handle</h3>
         <p>A mop handle redesigned for injection moulding in recycled ABS.</p>
+        <span class="go" aria-hidden="true">View project ↓</span>
       </a></li>
     </ul>
   </div>
@@ -506,7 +523,8 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
     <div class="pair block">
       <div class="reveal">
         <h3>Context: microplastic collection</h3>
-        <p>Surface waters contained roughly 170–171 trillion floating microplastic particles by 2019, with accumulation rising sharply since 2005. Earlier estimates also placed floating microscopic plastic counts at around 51 trillion particles, weighing roughly 269,000 tons.</p>
+        <p>Surface waters contained roughly 170 trillion floating plastic particles by 2019, mostly microplastics, with accumulation rising sharply since 2005. An earlier estimate for 2014 put the count at 15 to 51 trillion particles, weighing 93,000 to 236,000 tonnes.</p>
+        <p class="source">Sources: Eriksen et al., PLOS ONE, 2023; van Sebille et al., Environmental Research Letters, 2015.</p>
       </div>
       <div class="reveal">
         <h3>The concept</h3>
@@ -549,7 +567,7 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
     </div>
     <figure class="wide reveal">
       <a class="zoom" href="assets/storyboard.webp"><img src="assets/storyboard.webp" width="1376" height="768" alt="Four-panel storyboard: deployment and patrol, steering and manoeuvrability, microplastic suction, and filtration on a continuous mission" loading="lazy" decoding="async"></a>
-      <figcaption>Storyboard: how MantaSieve patrols, steers, takes in microplastics and keeps filtering.</figcaption>
+      <figcaption>Storyboard: how MantaSieve patrols, steers, takes in microplastics and keeps filtering. I made it in Vizcom: I put in my model's views and details for each part, and it rendered the scenes.</figcaption>
     </figure>
     <div class="block">
       <h3 class="center">Key features</h3>
@@ -657,7 +675,7 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
           <div><dt>Tools</dt><dd>Truss analysis, technical drawing, timber and metal workshop</dd></div>
         </dl>
       </div>
-      <div class="art"><img src="assets/ch_team.webp" width="768" height="522" class="photo drift" alt="Our team and the finished chassis cars in front of the Aston letters on campus" loading="lazy" decoding="async"></div>
+      <div class="art"><img src="assets/ch_build.webp" width="819" height="1092" class="cut drift banner-tall" alt="The full-size timber chassis frame during assembly, seen from above" loading="lazy" decoding="async"></div>
     </div>
   </div>
   <div class="wrap">
@@ -681,7 +699,7 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
       </ol>
       <div class="grid g2">
         <img src="assets/ch_proto.webp" width="1104" height="621" class="reveal" alt="Our 1/5 scale chassis prototype on a cutting mat" loading="lazy" decoding="async">
-        <img src="assets/ch_build.webp" width="819" height="1092" class="cut reveal" alt="The full-size timber chassis frame during assembly, seen from above" loading="lazy" decoding="async">
+        <img src="assets/ch_team.webp" width="768" height="522" class="reveal" alt="Race day: our team and the finished chassis cars in front of the Aston letters on campus" loading="lazy" decoding="async">
       </div>
     </details>
     <div class="block">
@@ -897,7 +915,7 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/agata-sitko-09a31b41a/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
         <a class="btn btn-ghost" href="assets/Agata_Sitko_CV.pdf" download="Agata_Sitko_CV.pdf" type="application/pdf">Download CV (PDF)</a>
       </div>
-      <p><a class="mail" href="mailto:agata.sitko.m@gmail.com">agata.sitko.m@gmail.com</a></p>
+      <p class="mail-row"><a class="mail" href="mailto:agata.sitko.m@gmail.com">agata.sitko.m@gmail.com</a> <button type="button" class="btn btn-ghost btn-sm copy-mail" data-copy="agata.sitko.m@gmail.com" hidden>Copy address</button> <span class="copy-status" role="status"></span></p>
       <small>© 2026 Agata Sitko</small>
     </div>
   </div>
@@ -943,6 +961,18 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
   if (window.matchMedia && matchMedia('(max-width: 760px)').matches) {
     [].forEach.call(document.querySelectorAll('details.more'), function (d) { d.removeAttribute('open'); });
   }
+})();
+
+(function () {
+  // Copy the email address for visitors without a mail app (mailto does nothing for them).
+  var b = document.querySelector('.copy-mail'), st = document.querySelector('.copy-status');
+  if (!b || !navigator.clipboard) return;
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(b.dataset.copy).then(function () { st.textContent = 'Copied'; },
+      function () { st.textContent = 'Copy failed. Select the address instead.'; });
+    setTimeout(function () { st.textContent = ''; }, 4000);
+  });
 })();
 
 (function () {

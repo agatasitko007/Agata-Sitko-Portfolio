@@ -11,6 +11,19 @@ Versions below 1.0 are pre-release. Version 1.0 will be the first public release
 - **Undo one version but keep everything after it:** `git revert <commit>`. This adds a new commit that reverses the old one, so history is never lost.
 - **Restore one file from an old version:** `git restore --source v0.2 index.html`, then commit.
 
+## v0.6 · 3 December 2026
+
+Polish: fixed the details that made the site feel unfinished.
+
+- New seamless paper texture. The old one was a mirrored image that showed a symmetric blot in the middle of wide screens. It is also lighter, so orange text reads at 5.6:1 or better everywhere.
+- The 3D model spins like a turntable, never tipping onto its edge, and a pause button stops the spin. A percentage shows while the model loads.
+- Corrected the MantaSieve microplastic figures and added their sources (Eriksen et al. 2023; van Sebille et al. 2015).
+- The storyboard caption says it was made in Vizcom.
+- The chassis banner shows the cut-out timber frame; the team photo moved to the design reviews.
+- Project cards show a "View project" cue, and the footer has a "Copy address" button next to the email.
+- The skip link stays readable on hover, headings and paragraphs no longer end on a lone word, and images no longer make the page jump while they load.
+- Deleted files the page no longer uses: the hero video loop, its poster frame and the old poster intro crop.
+
 ## v0.5 · 3 December 2026
 
 Made every project answer the same questions and cut repetition, so the page is shorter and easier to scan.
@@ -25,6 +38,8 @@ Made every project answer the same questions and cut repetition, so the page is 
 - Phones: the 3D controls fit on one row, the back-to-top button no longer covers text, and long process sections start collapsed. The phone page is about 30 screens instead of 38.
 - Darker orange for text on paper so it is readable everywhere. The script font is now only on my name and project titles.
 - Section headings match the menu. "Thank you" became "Let's talk". Fun facts became one sentence in a shorter About.
+
+Commit: `625c97e`
 
 ## v0.4 · 3 December 2026
 

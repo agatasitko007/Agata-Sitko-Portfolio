@@ -23,7 +23,23 @@ const coarse = matchMedia('(hover: none) and (pointer: coarse)').matches;   // p
 async function loadGLB(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`model ${res.status}`);
-  const buf = await res.arrayBuffer();
+  const total = +res.headers.get('Content-Length') || 0;
+  let buf;
+  if (total && res.body && res.body.getReader) {               // show progress: the model is about 1 MB
+    const reader = res.body.getReader(), chunks = [];           // chunks, not one buffer: a gzipped response
+    let got = 0;                                                // can be longer than its Content-Length
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value); got += value.length;
+      loading.textContent = `Loading the 3D model… ${Math.min(99, Math.round(got / total * 100))}%`;
+    }
+    const bytes = new Uint8Array(got); let at = 0;
+    for (const c of chunks) { bytes.set(c, at); at += c.length; }
+    buf = bytes.buffer;
+  } else {
+    buf = await res.arrayBuffer();
+  }
   const dv = new DataView(buf);
   const jsonLen = dv.getUint32(12, true);
   const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)));
@@ -113,6 +129,7 @@ new ResizeObserver(resize).observe(stage);
 // ---------- interaction state ----------
 let lastInput = -1e9, visible = true, active = !coarse, tween = null, openId = null;
 const clock = new THREE.Clock();
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
 function touched() { lastInput = performance.now(); }
 controls.addEventListener('start', () => { touched(); tween = null; });
 controls.addEventListener('change', touched);
@@ -216,6 +233,18 @@ canvas.addEventListener('keydown', (e) => {
 fig.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId !== null) closeLabel(); });
 fig.querySelector('[data-act="in"]').addEventListener('click', () => { touched(); zoomBy(0.85); });
 fig.querySelector('[data-act="out"]').addEventListener('click', () => { touched(); zoomBy(1.18); });
+// pause / resume the idle turntable (WCAG 2.2.2: moving content can be stopped)
+let spinPaused = false;
+const spinBtn = fig.querySelector('[data-act="spin"]');
+if (spinBtn) {
+  if (reduce) spinBtn.hidden = true;                                       // nothing moves on its own anyway
+  spinBtn.addEventListener('click', () => {
+    spinPaused = !spinPaused;
+    spinBtn.setAttribute('aria-pressed', String(spinPaused));
+    spinBtn.setAttribute('aria-label', spinPaused ? 'Resume rotation' : 'Pause rotation');
+    spinBtn.innerHTML = spinPaused ? '&#9654;' : '&#10074;&#10074;';
+  });
+}
 fig.querySelector('[data-act="reset"]').addEventListener('click', () => { closeLabel(); touched(); sweepTo(START, fitDist()); });
 fig.querySelectorAll('.v3d-feature').forEach((b, i) => b.addEventListener('click', () => { touched(); activate(); openFeature(i); }));
 if (picker) picker.addEventListener('change', () => { if (picker.value === '') { closeLabel(); return; } touched(); activate(); openFeature(+picker.value); });
@@ -239,7 +268,7 @@ function frame(now) {
   const dt = Math.min(clock.getDelta(), 0.05);
   if (!visible || document.hidden) return;
   if (tween) tween(now);
-  else if (!reduce && openId === null && now - lastInput > 4000) { realUp(); orbit(camera.up.clone(), dt * 0.22); }
+  else if (!reduce && !spinPaused && openId === null && now - lastInput > 4000) orbit(WORLD_UP, dt * 0.22);   // turntable spin: never tips onto an edge-on view
   controls.update();
   renderer.render(scene, camera);
   placeHotspots();
