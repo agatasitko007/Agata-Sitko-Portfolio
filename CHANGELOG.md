@@ -11,6 +11,18 @@ Versions below 1.0 are pre-release. Version 1.0 will be the first public release
 - **Undo one version but keep everything after it:** `git revert <commit>`. This adds a new commit that reverses the old one, so history is never lost.
 - **Restore one file from an old version:** `git restore --source v0.2 index.html`, then commit.
 
+## v0.7 · 3 December 2026
+
+Put the process back: more images, and no project section is cut short or hidden.
+
+- MantaSieve now shows my concept sketches, the version 1 and 2 development models, the first steps of how I built the final surface model in Fusion 360, the zebra surface check and early renders.
+- Chassis: the race-day photo in front of the Aston letters is back, the logbook shows four pages, and the frame sketch is a sharper scan.
+- Lamp post: our CAD model, cut out from its background, sits next to the street visualisation. The group poster is now a small thumbnail; the eye icon opens it at full size.
+- Injection-moulded handle: the brief, design changes, both technical drawings at full width and what I learnt, so it is a full project page.
+- Nothing is collapsed on phones any more; every process section is always shown.
+- Enlargeable images show an eye icon instead of a plus.
+- Every project is now at least three and a half screens long on a laptop.
+
 ## v0.6 · 3 December 2026
 
 Polish: fixed the details that made the site feel unfinished.
@@ -23,6 +35,8 @@ Polish: fixed the details that made the site feel unfinished.
 - Project cards show a "View project" cue, and the footer has a "Copy address" button next to the email.
 - The skip link stays readable on hover, headings and paragraphs no longer end on a lone word, and images no longer make the page jump while they load.
 - Deleted files the page no longer uses: the hero video loop, its poster frame and the old poster intro crop.
+
+Commit: `9ac55fe`
 
 ## v0.5 · 3 December 2026
 
