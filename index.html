@@ -103,7 +103,6 @@ a:hover { color: var(--text); }
 .hero .pitch { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.35; max-width: 28ch; margin-bottom: var(--s3); }
 .hero .placement { font-weight: 600; margin-bottom: var(--s4); }
 .hero-art { position: relative; justify-self: center; width: 100%; }
-.hero-art .splash { position: absolute; left: -8%; top: -14%; width: 30%; opacity: .9; }
 .scroll-cue { position: absolute; bottom: var(--s2); left: 50%; transform: translateX(-50%); color: #F3F2F2; font-size: var(--fs-small); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
 
 /* Top bar: visible from the first paint, plain anchors so it works without JS */
@@ -346,7 +345,6 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
   .glance { grid-template-columns: repeat(3, 1fr); }
   .hero .wrap, .banner .wrap { grid-template-columns: 1fr; }
   .hero-art { max-width: 620px; }
-  .hero-art .splash { display: none; }
 }
 @media (max-width: 760px) {
   .wrap { padding: 0 var(--s3); }
@@ -410,7 +408,6 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
       </div>
     </div>
     <div class="hero-art">
-      <img src="assets/splash.webp" width="352" height="737" class="splash cut" alt="">
       <figure class="viewer3d" id="manta3d" data-glb="assets/manta.glb" data-hotspots="assets/manta_hotspots.json" data-js="assets/manta3d.js" data-descs="{&quot;dome&quot;:&quot;A clear dome on top of the body. It protects the camera and sensors that let MantaSieve steer itself.&quot;,&quot;thrusters&quot;:&quot;The oval front intake works like a manta&#39;s open mouth: as MantaSieve glides forward, water and floating microplastics flow straight in while the mesh on the sides helps deflect larger particles. The propellers at the back drive and steer the robot.&quot;,&quot;vent&quot;:&quot;Filtered water leaves through this mesh panel at the back. Particles from 0.1 to 5 mm stay trapped inside, the way a manta&#39;s gill plates hold back food.&quot;,&quot;carbon&quot;:&quot;Some parts are made of a light, stiff carbon fibre, increasing durability and keeping it lightweight.&quot;}">
         <div class="v3d-stage">
           <img src="assets/hero.webp" width="802" height="605" class="v3d-fallback cut" alt="Render of MantaSieve, my manta-ray-inspired underwater robot, from the front three-quarter view" fetchpriority="high" decoding="async">
