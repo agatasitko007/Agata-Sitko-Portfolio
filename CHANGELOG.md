@@ -11,6 +11,21 @@ Versions below 1.0 are pre-release. Version 1.0 will be the first public release
 - **Undo one version but keep everything after it:** `git revert <commit>`. This adds a new commit that reverses the old one, so history is never lost.
 - **Restore one file from an old version:** `git restore --source v0.2 index.html`, then commit.
 
+## v0.5 · 3 December 2026
+
+Made every project answer the same questions and cut repetition, so the page is shorter and easier to scan.
+
+- A pitch line under my name says what I'm good at.
+- Every project banner has the same facts: role, duration, team size and tools. The chassis and lamp post also say what my part was, and the lamp post names its award.
+- The lamp post's content (brief, problem, solution, design reasoning, feasibility, impact) is now written on the page instead of only in poster images. The full group poster opens at full size.
+- Sketches, drawings, the logbook, the storyboard and the poster open in a lightbox (keyboard and Esc work). Without JavaScript they are links to the image.
+- One "Skills & software" section replaces What I bring, CAD skills and Prototypes. The CAD and model images have captions.
+- Every image appears once. Removed the repeated renders, the footer bottle and the near-duplicate Aston photo.
+- If the 3D model can't load, the page says so and shows the final render.
+- Phones: the 3D controls fit on one row, the back-to-top button no longer covers text, and long process sections start collapsed. The phone page is about 30 screens instead of 38.
+- Darker orange for text on paper so it is readable everywhere. The script font is now only on my name and project titles.
+- Section headings match the menu. "Thank you" became "Let's talk". Fun facts became one sentence in a shorter About.
+
 ## v0.4 · 3 December 2026
 
 Put the work and the 3D model first, so a recruiter sees them in the first screen.
@@ -21,6 +36,8 @@ Put the work and the 3D model first, so a recruiter sees them in the first scree
 - "See my work" goes straight to Selected projects. The projects come first, then skills, CAD and models, then About.
 - Removed the empty photo box. About is now one column.
 - Removed the hero video loop and the duplicate final render in the MantaSieve chapter. The video file stays in `assets/` for now.
+
+Commit: `c1ced9c`
 
 ## v0.3.1 · 3 December 2026
 

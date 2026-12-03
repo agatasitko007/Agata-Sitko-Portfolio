@@ -15,12 +15,15 @@ const live = fig.querySelector('.v3d-live');
 const svg = fig.querySelector('.v3d-line');
 const caption = fig.querySelector('figcaption');
 const descEl = label.querySelector('.v3d-desc');
+const picker = fig.querySelector('.v3d-select');            // phones: one select instead of four buttons
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(hover: none) and (pointer: coarse)').matches;   // phones and tablets only
 
 // ---------- model file (our own GLB: one mesh per part, positions/normals/uvs/indices) ----------
 async function loadGLB(url) {
-  const buf = await (await fetch(url)).arrayBuffer();
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`model ${res.status}`);
+  const buf = await res.arrayBuffer();
   const dv = new DataView(buf);
   const jsonLen = dv.getUint32(12, true);
   const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)));
@@ -183,12 +186,14 @@ function openFeature(i) {
     live.textContent = h.desc ? `${h.name}. ${h.desc}` : h.name;
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     fig.querySelectorAll('.v3d-feature').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    if (picker) picker.value = String(i);
   });
 }
 function closeLabel(quiet) {
   openId = null; label.hidden = true; svg.setAttribute('hidden', ''); label.classList.remove('show');
   buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
   fig.querySelectorAll('.v3d-feature').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  if (picker && !quiet) picker.value = '';
   if (!quiet) live.textContent = '';
 }
 label.querySelector('.v3d-close').addEventListener('click', () => closeLabel());
@@ -213,6 +218,7 @@ fig.querySelector('[data-act="in"]').addEventListener('click', () => { touched()
 fig.querySelector('[data-act="out"]').addEventListener('click', () => { touched(); zoomBy(1.18); });
 fig.querySelector('[data-act="reset"]').addEventListener('click', () => { closeLabel(); touched(); sweepTo(START, fitDist()); });
 fig.querySelectorAll('.v3d-feature').forEach((b, i) => b.addEventListener('click', () => { touched(); activate(); openFeature(i); }));
+if (picker) picker.addEventListener('change', () => { if (picker.value === '') { closeLabel(); return; } touched(); activate(); openFeature(+picker.value); });
 
 // tap-to-explore on touch screens so swiping past the model still scrolls the page
 function activate() { active = true; tap.hidden = true; canvas.style.touchAction = 'none'; controls.enabled = true; }
@@ -243,7 +249,7 @@ function frame(now) {
 (async () => {
   try {
     loading.hidden = false;
-    const [parts, hot] = await Promise.all([loadGLB(fig.dataset.glb), fetch(fig.dataset.hotspots).then((r) => r.json())]);
+    const [parts, hot] = await Promise.all([loadGLB(fig.dataset.glb), fetch(fig.dataset.hotspots).then((r) => { if (!r.ok) throw new Error(`hotspots ${r.status}`); return r.json(); })]);
     const mats = materials(renderer);
     parts.forEach((p) => model.add(new THREE.Mesh(p.geometry, mats[p.name] || mats.body)));
     if (location.search.includes('debug')) window.__v3d = { THREE, model, camera, controls, renderer, scene, syncControls };
@@ -268,6 +274,11 @@ function frame(now) {
       : 'MantaSieve in 3D. Drag to spin it, click it and scroll to zoom, or pick a feature.';
     requestAnimationFrame(frame);
   } catch (err) {
-    loading.hidden = true;                                   // keep the still image
+    // show the final render instead and say so, on screen and to screen readers
+    loading.hidden = true; canvas.hidden = true; ui.hidden = true; tap.hidden = true; label.hidden = true;
+    fig.querySelector('.v3d-hotspots').hidden = true; svg.setAttribute('hidden', '');
+    fallback.hidden = false; fig.classList.remove('live');
+    caption.textContent = "The 3D model couldn't load. Here is the final render.";
+    live.textContent = caption.textContent;
   }
 })();
