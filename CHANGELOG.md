@@ -11,6 +11,13 @@ Versions below 1.0 are pre-release. Version 1.0 will be the first public release
 - **Undo one version but keep everything after it:** `git revert <commit>`. This adds a new commit that reverses the old one, so history is never lost.
 - **Restore one file from an old version:** `git restore --source v0.2 index.html`, then commit.
 
+## v0.8 · 3 December 2026
+
+A real photo of my speaker print and tidier gallery headings.
+
+- Prototypes and models: a photo of my speaker 3D print, cut out from its background, replaces the second view of the red moulded part. The red part's caption is now simply "Moulded part".
+- The "CAD work" and "Prototypes and models" headings are centred above their galleries.
+
 ## v0.7 · 3 December 2026
 
 Put the process back: more images, and no project section is cut short or hidden.
@@ -22,6 +29,8 @@ Put the process back: more images, and no project section is cut short or hidden
 - Nothing is collapsed on phones any more; every process section is always shown.
 - Enlargeable images show an eye icon instead of a plus.
 - Every project is now at least three and a half screens long on a laptop.
+
+Commit: `e1338a3`
 
 ## v0.6 · 3 December 2026
 
