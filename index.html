@@ -39,14 +39,14 @@
   --s4: 48px;
   --s5: 96px;
 
-  --rail: 76px;
+  --bar: 56px;
   --max: 1120px;
   --measure: 62ch;
   --radius: 6px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + var(--s1)); }
 body {
   margin: 0;
   background-color: var(--bg);
@@ -91,71 +91,43 @@ a:hover { color: var(--text); }
 
 .hero {
   position: relative; overflow: hidden; color: #F3F2F2; background: var(--ink);
-  min-height: 92vh; display: grid; align-items: center; padding: var(--s5) 0 var(--s5) var(--rail);
+  min-height: 92vh; display: grid; align-items: center; padding: calc(var(--bar) + var(--s4)) 0 var(--s5);
 }
-.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s4); align-items: center; width: 100%; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--s4); align-items: center; width: 100%; max-width: 1280px; }
 .hero h1 { font-size: var(--fs-hero); margin-bottom: var(--s3); }
 .hero p { font-size: var(--fs-lede); max-width: 34ch; margin-bottom: var(--s1); }
 .hero .placement { font-weight: 600; margin-bottom: var(--s4); }
-.hero-art { position: relative; justify-self: center; }
-.hero-art .splash { position: absolute; left: -12%; top: -18%; width: 34%; opacity: .9; }
-.hero-art .model { position: relative; }
-.hero-video {
-  display: block; width: 120%; max-width: none; margin: 0 -10%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-  mask-composite: intersect;
-}
-.hero-art:has(.hero-video) .hero-still { display: none; }
-.hero-pause {
-  position: absolute; z-index: 2; left: var(--s1); bottom: var(--s1); width: 44px; height: 44px; border-radius: 50%;
-  display: grid; place-items: center; font: inherit; font-size: var(--fs-small); line-height: 1; cursor: pointer;
-  color: #F3F2F2; background: rgba(32, 36, 40, .7); border: 1px solid rgba(243, 242, 242, .6);
-}
-.hero-pause:hover { background: var(--accent); color: var(--text); border-color: var(--accent); }
-.hero-pause:focus-visible { border-radius: 50%; }
+.hero-art { position: relative; justify-self: center; width: 100%; }
+.hero-art .splash { position: absolute; left: -8%; top: -14%; width: 30%; opacity: .9; }
 .scroll-cue { position: absolute; bottom: var(--s2); left: 50%; transform: translateX(-50%); color: #F3F2F2; font-size: var(--fs-small); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
 
-.rail {
-  position: fixed; z-index: 20; top: 0; left: 0; bottom: 0; width: var(--rail);
-  background: var(--support); border-right: 1px solid var(--line);
-  display: flex; flex-direction: column; align-items: center; padding: var(--s2) 0; overflow-y: auto; scrollbar-width: none;
+/* Top bar: visible from the first paint, plain anchors so it works without JS */
+.topbar {
+  position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: var(--bar);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: 0 var(--s4);
+  color: #F3F2F2; background: var(--ink); border-bottom: 1px solid rgba(243, 242, 242, .14);
 }
-.rail .mono { font-family: var(--font-script); font-size: 1.75rem; color: var(--text); text-decoration: none; min-height: 44px; display: flex; align-items: center; margin-bottom: var(--s1); }
-.rail ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 0; max-width: none; }
-.rail li { margin: 0; }
-.rail li a {
-  display: block; writing-mode: vertical-rl; transform: rotate(180deg);
-  padding: 10px 14px; min-width: 44px; font-size: 0.8125rem; color: var(--support-dark);
-  text-decoration: none; border-radius: 999px; white-space: nowrap;
+.topbar .mono { font-family: var(--font-script); font-size: 1.625rem; line-height: 1; color: #F3F2F2; text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+.topbar ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; max-width: none; }
+.topbar li { margin: 0; }
+.topbar ul a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  font-size: 0.9375rem; color: #F3F2F2; text-decoration: none; white-space: nowrap;
 }
-.rail li a:hover { color: var(--text); background: var(--bg); }
-body:has(#about:target) .rail a[href="#about"],
-body:has(#skills:target) .rail a[href="#skills"],
-body:has(#mantasieve:target) .rail a[href="#mantasieve"],
-body:has(#speaker:target) .rail a[href="#speaker"],
-body:has(#chassis:target) .rail a[href="#chassis"],
-body:has(#lamp-post:target) .rail a[href="#lamp-post"],
-body:has(#moulding:target) .rail a[href="#moulding"],
-body:has(#cad:target) .rail a[href="#cad"],
-body:has(#models:target) .rail a[href="#models"],
-body:has(#contact:target) .rail a[href="#contact"] { color: var(--text); background: var(--accent); }
+.topbar ul a:hover { background: rgba(243, 242, 242, .12); color: #F3F2F2; }
+.topbar ul a[aria-current="true"] { background: var(--accent); color: var(--text); }
 
-main, .site-footer { margin-left: var(--rail); }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--s4); }
-section { scroll-margin-top: var(--s2); }
 .section { padding: var(--s5) 0; }
 .section-title { font-size: var(--fs-h2); margin-bottom: var(--s4); }
 .center { text-align: center; }
 .center p { margin-left: auto; margin-right: auto; }
 .lede { font-size: var(--fs-lede); }
 
-.about { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--s4); align-items: start; }
+.about > div { max-width: 65ch; }
 .facts { list-style: none; padding: 0; font-family: var(--font-script); font-size: var(--fs-h3); color: var(--support-dark); line-height: 1.5; }
 .meta { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--s2); margin: var(--s3) 0; max-width: var(--measure); }
 .meta dt { font-weight: 600; } .meta dd { margin: 0; }
-.photo-spot { min-height: 440px; border: 2px dashed var(--line); border-radius: var(--radius); }
 
 .bring { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4) var(--s3); }
 .bring figure { margin: 0; }
@@ -198,6 +170,17 @@ img.ink { mix-blend-mode: multiply; }
 .v3d-features, .v3d-zoom { display: flex; flex-wrap: wrap; gap: var(--s1); }
 .v3d-feature[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--text); }
 .viewer3d figcaption { margin-top: var(--s2); }
+
+/* The viewer as the hero image: transparent stage over the ink, compact controls under it */
+.hero .viewer3d { position: relative; margin: 0; max-width: none; }
+.hero .v3d-stage { aspect-ratio: 4 / 3; background: none; overflow: visible; }
+.hero .v3d-fallback { max-width: 92%; max-height: 92%; }
+.hero .v3d-label { max-width: min(400px, 78%); }
+.hero .v3d-ui { gap: var(--s1); justify-content: flex-start; margin-top: var(--s1); }
+.hero .v3d-zoom { margin-left: auto; }
+.btn-sm { min-height: 40px; padding: 4px 14px; font-size: var(--fs-small); border-width: 1px; }
+.hero .viewer3d figcaption { color: #D9D6D3; font-size: var(--fs-small); max-width: none; }
+.feature-link { font-weight: 600; }
 
 .glance { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s4) var(--s3); }
 .glance a { display: block; height: 100%; color: inherit; text-decoration: none; border-radius: var(--radius); }
@@ -247,45 +230,6 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s3); }
 .pair > div { min-width: 0; }
 
-.model3d { margin: var(--s5) auto 0; max-width: 760px; text-align: center; }
-.stage { position: relative; width: 100%; max-width: 640px; aspect-ratio: 4 / 3; margin: 0 auto; }
-.spin { position: absolute; inset: 0; display: block; }
-.spin[hidden], .model3d canvas[hidden], .model-ui[hidden] { display: none; }
-.frames { position: absolute; inset: 0; background-size: 2400% 100%; background-repeat: no-repeat; background-position: 0 0; animation: turn 7s steps(24) infinite; }
-.spin span { position: absolute; top: 0; bottom: 0; width: calc(100% / 24); }
-.spin:has(span:nth-of-type(1):hover) .frames { animation: none; background-position: 0.0000% 0; }
-.spin:has(span:nth-of-type(2):hover) .frames { animation: none; background-position: 4.3478% 0; }
-.spin:has(span:nth-of-type(3):hover) .frames { animation: none; background-position: 8.6957% 0; }
-.spin:has(span:nth-of-type(4):hover) .frames { animation: none; background-position: 13.0435% 0; }
-.spin:has(span:nth-of-type(5):hover) .frames { animation: none; background-position: 17.3913% 0; }
-.spin:has(span:nth-of-type(6):hover) .frames { animation: none; background-position: 21.7391% 0; }
-.spin:has(span:nth-of-type(7):hover) .frames { animation: none; background-position: 26.0870% 0; }
-.spin:has(span:nth-of-type(8):hover) .frames { animation: none; background-position: 30.4348% 0; }
-.spin:has(span:nth-of-type(9):hover) .frames { animation: none; background-position: 34.7826% 0; }
-.spin:has(span:nth-of-type(10):hover) .frames { animation: none; background-position: 39.1304% 0; }
-.spin:has(span:nth-of-type(11):hover) .frames { animation: none; background-position: 43.4783% 0; }
-.spin:has(span:nth-of-type(12):hover) .frames { animation: none; background-position: 47.8261% 0; }
-.spin:has(span:nth-of-type(13):hover) .frames { animation: none; background-position: 52.1739% 0; }
-.spin:has(span:nth-of-type(14):hover) .frames { animation: none; background-position: 56.5217% 0; }
-.spin:has(span:nth-of-type(15):hover) .frames { animation: none; background-position: 60.8696% 0; }
-.spin:has(span:nth-of-type(16):hover) .frames { animation: none; background-position: 65.2174% 0; }
-.spin:has(span:nth-of-type(17):hover) .frames { animation: none; background-position: 69.5652% 0; }
-.spin:has(span:nth-of-type(18):hover) .frames { animation: none; background-position: 73.9130% 0; }
-.spin:has(span:nth-of-type(19):hover) .frames { animation: none; background-position: 78.2609% 0; }
-.spin:has(span:nth-of-type(20):hover) .frames { animation: none; background-position: 82.6087% 0; }
-.spin:has(span:nth-of-type(21):hover) .frames { animation: none; background-position: 86.9565% 0; }
-.spin:has(span:nth-of-type(22):hover) .frames { animation: none; background-position: 91.3043% 0; }
-.spin:has(span:nth-of-type(23):hover) .frames { animation: none; background-position: 95.6522% 0; }
-.spin:has(span:nth-of-type(24):hover) .frames { animation: none; background-position: 100.0000% 0; }
-@keyframes turn { to { background-position: 104.3478% 0; } }
-.model3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; border-radius: var(--radius); }
-.model3d canvas.grabbing { cursor: grabbing; }
-.model-ui { display: flex; gap: var(--s1); justify-content: center; align-items: center; flex-wrap: wrap; margin-top: var(--s2); }
-.model-ui .btn { min-width: 48px; padding: var(--s1) var(--s2); }
-.model3d figcaption { margin: var(--s2) auto 0; }
-.model3d .hint-live { display: none; }
-.model3d.live .hint-live { display: inline; }
-.model3d.live .hint-static { display: none; }
 
 .skills { margin-top: var(--s4); }
 .skills h3 { font-family: var(--font-script); font-weight: 400; }
@@ -308,17 +252,14 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
 
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .rail { animation: rail-in linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
     .to-top { animation: fade-in linear both; animation-timeline: scroll(root); animation-range: 80vh 110vh; }
-    .hero .wrap { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .hero .wrap > :first-child { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
     .banner { animation: pull-out linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     .banner .copy { animation: slide-text linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
     .drift { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
   }
 }
-.rail:focus-within { animation: none !important; transform: none; }
-@keyframes rail-in { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes fade-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes lift { to { transform: translateY(-14vh); opacity: .25; } }
 @keyframes pull-out { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -329,50 +270,49 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .v3d-label, .v3d-hot { transition: none; }
-  .frames { animation: none; }
-  .hero-video, .hero-pause { display: none; }
-  .hero-art:has(.hero-video) .hero-still { display: block; }
 }
 
 @media (max-width: 960px) {
   .bring, .g4 { grid-template-columns: repeat(2, 1fr); }
   .glance { grid-template-columns: repeat(3, 1fr); }
   .hero .wrap, .banner .wrap, .site-footer .wrap { grid-template-columns: 1fr; }
-  .hero-art { max-width: 520px; }
-  .hero-video { width: 100%; margin: 0; }
+  .hero-art { max-width: 620px; }
+  .hero-art .splash { display: none; }
 }
 @media (max-width: 760px) {
-  :root { --rail: 0px; }
   .wrap { padding: 0 var(--s3); }
-  .rail { right: 0; bottom: auto; width: auto; height: 56px; flex-direction: row; padding: 0 var(--s1); border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; }
-  .rail .mono { margin: 0 var(--s1) 0 4px; font-size: 1.5rem; }
-  .rail ul { flex-direction: row; }
-  .rail li a { writing-mode: horizontal-tb; transform: none; padding: 12px 10px; }
-  section { scroll-margin-top: 64px; }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) { .rail { animation-name: bar-in; } }
-  }
-  .hero { min-height: 0; padding-top: 112px; }
-  .about, .row, .pair, .g2, .g3 { grid-template-columns: 1fr; }
+  .topbar { padding: 0 var(--s1) 0 var(--s2); }
+  .topbar ul { gap: 0; }
+  .topbar ul a { padding: 0 9px; font-size: var(--fs-small); }
+  .hero { min-height: 0; padding-top: calc(var(--bar) + var(--s3)); }
+  .row, .pair, .g2, .g3 { grid-template-columns: 1fr; }
   .row { gap: var(--s3); margin-top: var(--s4); }
   .row.flip > :first-child { order: 0; }
-  .block, .wide, .model3d { margin-top: var(--s4); }
-  .photo-spot { min-height: 280px; }
+  .block, .wide { margin-top: var(--s4); }
   .banner { padding: var(--s4) 0; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .glance { grid-template-columns: repeat(2, 1fr); gap: var(--s4) var(--s2); }
   .glance .pic { height: 120px; }
   .glance .pic img { max-height: 120px; }
-  .v3d-stage { aspect-ratio: 4 / 5; }
   .gallery img { max-height: 180px; }
   .steps > li { grid-template-columns: 40px 1fr; }
   .to-top { right: var(--s2); bottom: var(--s2); }
 }
-@keyframes bar-in { from { transform: translateY(-100%); } to { transform: none; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<nav class="topbar dark" aria-label="Main">
+  <a class="mono" href="#top" aria-label="Agata Sitko, back to top">AS</a>
+  <ul>
+    <li><a href="#work" data-spy="work mantasieve speaker chassis lamp-post moulding">Work</a></li>
+    <li><a href="#about" data-spy="about">About</a></li>
+    <li><a href="#skills" data-spy="skills cad models">Skills</a></li>
+    <li><a href="assets/Agata_Sitko_CV.pdf" download="Agata_Sitko_CV.pdf" type="application/pdf">CV<span class="sr-only"> (PDF download)</span></a></li>
+    <li><a href="#contact" data-spy="contact">Contact</a></li>
+  </ul>
+</nav>
 
 <header class="hero dark" id="top">
   <div class="wrap">
@@ -388,55 +328,56 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
     </div>
     <div class="hero-art">
       <img src="assets/splash.webp" width="352" height="737" class="splash cut" alt="">
-      <video class="model hero-video" autoplay muted loop playsinline preload="auto" width="960" height="720" poster="assets/hero_poster.webp" aria-label="MantaSieve, my manta-ray-inspired underwater robot, shown from each angle of my final renders with close-ups of its thrusters, vent panel, top dome and intake">
-        <source src="assets/hero_loop.mp4" type="video/mp4">
-      </video>
-      <img src="assets/hero.webp" width="802" height="605" class="model cut hero-still" alt="Render of MantaSieve, my manta-ray-inspired underwater robot">
+      <figure class="viewer3d" id="manta3d" data-glb="assets/manta.glb" data-hotspots="assets/manta_hotspots.json" data-js="assets/manta3d.js" data-descs="{&quot;dome&quot;:&quot;A clear dome on top of the body. It protects the camera and sensors that let MantaSieve steer itself.&quot;,&quot;thrusters&quot;:&quot;The oval front intake works like a manta&#39;s open mouth: as MantaSieve glides forward, water and floating microplastics flow straight in while the mesh on the sides helps deflect larger particles. The propellers at the back drive and steer the robot.&quot;,&quot;vent&quot;:&quot;Filtered water leaves through this mesh panel at the back. Particles from 0.1 to 5 mm stay trapped inside, the way a manta&#39;s gill plates hold back food.&quot;,&quot;carbon&quot;:&quot;Some parts are made of a light, stiff carbon fibre, increasing durability and keeping it lightweight.&quot;}">
+        <div class="v3d-stage">
+          <img src="assets/hero.webp" width="802" height="605" class="v3d-fallback cut" alt="Render of MantaSieve, my manta-ray-inspired underwater robot, from the front three-quarter view" fetchpriority="high" decoding="async">
+          <canvas hidden tabindex="0" role="img" aria-label="Interactive 3D model of MantaSieve. Drag to rotate it in any direction. Click it, then scroll or pinch to zoom. With the keyboard, use the arrow keys to rotate and plus or minus to zoom."></canvas>
+          <svg class="v3d-line" hidden aria-hidden="true" focusable="false"><path d=""/></svg>
+          <div class="v3d-hotspots" hidden></div>
+          <div class="v3d-label" hidden>
+            <p class="v3d-name"></p>
+            <p class="v3d-desc"></p>
+            <button type="button" class="v3d-close" aria-label="Close feature label">&times;</button>
+          </div>
+          <p class="v3d-loading" hidden>Loading the 3D model&hellip;</p>
+          <button type="button" class="v3d-tap" hidden><span>Tap to explore in 3D</span></button>
+          <p class="v3d-live sr-only" aria-live="polite"></p>
+        </div>
+        <div class="v3d-ui" hidden>
+          <div class="v3d-features">
+            <button type="button" class="btn btn-ghost btn-sm v3d-feature" aria-pressed="false">1 Top dome</button>
+            <button type="button" class="btn btn-ghost btn-sm v3d-feature" aria-pressed="false">2 Intake and propellers</button>
+            <button type="button" class="btn btn-ghost btn-sm v3d-feature" aria-pressed="false">3 Vent panel</button>
+            <button type="button" class="btn btn-ghost btn-sm v3d-feature" aria-pressed="false">4 Carbon-fibre panels</button>
+          </div>
+          <div class="v3d-zoom">
+            <button type="button" class="btn btn-ghost btn-sm" data-act="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-act="in" aria-label="Zoom in">+</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-act="reset">Reset view</button>
+          </div>
+        </div>
+        <figcaption>MantaSieve, my manta-ray-inspired underwater robot.</figcaption>
+      </figure>
+      <script type="importmap">{"imports":{"three":"./assets/three.module.js","three/addons/":"./assets/"}}</script>
+      <script>
+(function () {
+  var f = document.getElementById('manta3d');
+  if (!f) return;
+  var gl = false;
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  if (!gl || !('noModule' in HTMLScriptElement.prototype)) {
+    f.querySelector('figcaption').textContent = 'The interactive 3D model needs a browser with WebGL. Here is the final render instead.';
+    return;
+  }
+  var s = document.createElement('script'); s.type = 'module'; s.src = f.dataset.js; document.body.appendChild(s);
+})();
+      </script>
     </div>
   </div>
-  <a class="scroll-cue" href="#about">See my work ↓</a>
+  <a class="scroll-cue" href="#work">See my work ↓</a>
 </header>
 
-<nav class="rail" aria-label="Sections">
-  <a class="mono" href="#top" aria-label="Back to top">AS</a>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#mantasieve">MantaSieve</a></li>
-    <li><a href="#speaker">Speaker</a></li>
-    <li><a href="#chassis">Chassis</a></li>
-    <li><a href="#lamp-post">Lamp post</a></li>
-    <li><a href="#moulding">Moulding</a></li>
-    <li><a href="#cad">CAD</a></li>
-    <li><a href="#models">Models</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
 <main id="main">
-
-<section id="about" class="section" aria-labelledby="about-title">
-  <div class="wrap about">
-    <div class="reveal">
-      <h2 class="section-title" id="about-title">Hi, I'm Agata</h2>
-      <p class="lede">I'm a second-year Product Design student at Aston University who enjoys the process of developing an idea from sketches to prototypes, and then into CAD models.</p>
-      <p>I'm seeking a placement year where I can apply CAD modelling, technical drawing and design-for-manufacture skills to real products. I came to engineering through a strong combination of art, maths and physics, and I enjoy the process in which an idea becomes a reality and turns into something that can be manufactured.</p>
-      <dl class="meta">
-        <dt>Course</dt><dd>BEng Product Design and Innovation</dd>
-        <dt>University</dt><dd>Aston University, Birmingham</dd>
-      </dl>
-      <h3>Fun facts about me</h3>
-      <ul class="facts">
-        <li>I was born in Poland</li>
-        <li>I love my pets</li>
-        <li>I love nature and travel, but the beach is my favourite</li>
-        <li>I'm passionate about art</li>
-      </ul>
-      <a class="btn btn-ink" href="mailto:agata.sitko.m@gmail.com">agata.sitko.m@gmail.com</a>
-    </div>
-    <div class="photo-spot" aria-hidden="true"></div>
-  </div>
-</section>
 
 <section id="work" class="section" aria-labelledby="work-title">
   <div class="wrap">
@@ -473,35 +414,6 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
         <p>A mop handle redesigned for injection moulding in recycled ABS.</p>
       </a></li>
     </ul>
-  </div>
-</section>
-
-<section id="skills" class="section" aria-labelledby="skills-title">
-  <div class="wrap">
-    <h2 class="section-title center" id="skills-title">What I bring</h2>
-    <div class="bring">
-      <figure class="reveal">
-        <div class="pic"><img src="assets/sk2.webp" width="1101" height="615" class="ink" alt="My annotated sketches of rugged speaker concepts" loading="lazy" decoding="async"></div>
-        <h3>Sketching and ideation</h3>
-        <p>Annotated sketches to explore surfacing, part lines and silhouette before committing.</p>
-      </figure>
-      <figure class="reveal">
-        <div class="pic"><img src="assets/dryer.webp" width="900" height="495" class="cut" alt="My CAD surface model of a handheld product" loading="lazy" decoding="async"></div>
-        <h3>CAD and surfacing</h3>
-        <p>From surface models to assemblies with constraints.</p>
-        <p class="tools">Fusion 360, SolidWorks</p>
-      </figure>
-      <figure class="reveal">
-        <div class="pic"><img src="assets/clay.webp" width="506" height="418" class="cut" alt="My hand-shaped clay model" loading="lazy" decoding="async"></div>
-        <h3>Making and prototyping</h3>
-        <p>Foam, clay and timber models, 3D prints and a full-size chassis.</p>
-      </figure>
-      <figure class="reveal">
-        <div class="pic"><img src="assets/trophy.webp" width="197" height="230" class="cut" alt="The first-place trophy from the chassis race" loading="lazy" decoding="async"></div>
-        <h3>Leading teams</h3>
-        <p>Team leader for 15 peers on a 12-week build that won first place.</p>
-      </figure>
-    </div>
   </div>
 </section>
 
@@ -565,63 +477,9 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
       <img src="assets/storyboard.webp" width="1376" height="768" alt="Four-panel storyboard: deployment and patrol, steering and manoeuvrability, microplastic suction, and filtration on a continuous mission" loading="lazy" decoding="async">
       <figcaption>Storyboard: how MantaSieve patrols, steers, takes in microplastics and keeps filtering.</figcaption>
     </figure>
-    <figure class="wide reveal center">
-      <img src="assets/hero.webp" width="802" height="605" class="cut" alt="Final render of MantaSieve with carbon-fibre fins and a grey body" loading="lazy" decoding="async">
-      <figcaption>The final model.</figcaption>
-    </figure>
-    <div class="block">
-      <h3 class="center" id="manta3d-title">Explore MantaSieve in 3D</h3>
-      <figure class="viewer3d" id="manta3d" aria-labelledby="manta3d-title" data-glb="assets/manta.glb" data-hotspots="assets/manta_hotspots.json" data-js="assets/manta3d.js" data-descs="{}">
-        <div class="v3d-stage">
-          <img src="assets/hero.webp" width="802" height="605" class="v3d-fallback cut" alt="Render of MantaSieve from the front three-quarter view" loading="lazy" decoding="async">
-          <canvas hidden tabindex="0" role="img" aria-label="Interactive 3D model of MantaSieve. Drag to rotate it in any direction, scroll or pinch to zoom. With the keyboard, use the arrow keys to rotate and plus or minus to zoom."></canvas>
-          <svg class="v3d-line" hidden aria-hidden="true" focusable="false"><path d=""/></svg>
-          <div class="v3d-hotspots" hidden></div>
-          <div class="v3d-label" hidden>
-            <p class="v3d-name"></p>
-            <p class="v3d-desc"></p>
-            <button type="button" class="v3d-close" aria-label="Close feature label">&times;</button>
-          </div>
-          <p class="v3d-loading" hidden>Loading the 3D model&hellip;</p>
-          <button type="button" class="v3d-tap" hidden><span>Tap to explore in 3D</span></button>
-          <p class="v3d-live sr-only" aria-live="polite"></p>
-        </div>
-        <div class="v3d-ui" hidden>
-          <div class="v3d-features">
-            <button type="button" class="btn btn-ink v3d-feature" aria-pressed="false">1 Top dome</button>
-            <button type="button" class="btn btn-ink v3d-feature" aria-pressed="false">2 Intake and propellers</button>
-            <button type="button" class="btn btn-ink v3d-feature" aria-pressed="false">3 Vent panel</button>
-            <button type="button" class="btn btn-ink v3d-feature" aria-pressed="false">4 Carbon-fibre panel</button>
-          </div>
-          <div class="v3d-zoom">
-            <button type="button" class="btn btn-ink" data-act="out" aria-label="Zoom out">&minus;</button>
-            <button type="button" class="btn btn-ink" data-act="in" aria-label="Zoom in">+</button>
-            <button type="button" class="btn btn-ink" data-act="reset">Reset view</button>
-          </div>
-        </div>
-        <figcaption>Drag to spin the model in any direction, scroll or pinch to zoom, and choose a feature to fly to it.</figcaption>
-      </figure>
-      <script type="importmap">{"imports":{"three":"./assets/three.module.js","three/addons/":"./assets/"}}</script>
-      <script>
-(function () {
-  var f = document.getElementById('manta3d');
-  if (!f) return;
-  var gl = false;
-  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
-  if (!gl || !('noModule' in HTMLScriptElement.prototype)) {
-    f.querySelector('figcaption').textContent = 'The interactive 3D model needs a browser with WebGL. Here is the final render instead.';
-    return;
-  }
-  function go() { var s = document.createElement('script'); s.type = 'module'; s.src = f.dataset.js; document.body.appendChild(s); }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '600px 0px' });
-    io.observe(f);
-  } else { go(); }
-})();
-      </script>
-    </div>
     <div class="block">
       <h3 class="center">Key features</h3>
+      <p class="center"><a class="feature-link" href="#manta3d">Explore these features on the 3D model ↑</a></p>
       <div class="grid g2">
         <figure class="reveal"><img src="assets/feat_intake.webp" width="535" height="286" alt="Close-up of the front intake and propellers" loading="lazy" decoding="async"><figcaption>Intake and propellers</figcaption></figure>
         <figure class="reveal"><img src="assets/feat_vent.webp" width="885" height="594" alt="Close-up of the mesh vent panel" loading="lazy" decoding="async"><figcaption>Vent panel</figcaption></figure>
@@ -841,6 +699,35 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
   </div>
 </section>
 
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 class="section-title center" id="skills-title">What I bring</h2>
+    <div class="bring">
+      <figure class="reveal">
+        <div class="pic"><img src="assets/sk2.webp" width="1101" height="615" class="ink" alt="My annotated sketches of rugged speaker concepts" loading="lazy" decoding="async"></div>
+        <h3>Sketching and ideation</h3>
+        <p>Annotated sketches to explore surfacing, part lines and silhouette before committing.</p>
+      </figure>
+      <figure class="reveal">
+        <div class="pic"><img src="assets/dryer.webp" width="900" height="495" class="cut" alt="My CAD surface model of a handheld product" loading="lazy" decoding="async"></div>
+        <h3>CAD and surfacing</h3>
+        <p>From surface models to assemblies with constraints.</p>
+        <p class="tools">Fusion 360, SolidWorks</p>
+      </figure>
+      <figure class="reveal">
+        <div class="pic"><img src="assets/clay.webp" width="506" height="418" class="cut" alt="My hand-shaped clay model" loading="lazy" decoding="async"></div>
+        <h3>Making and prototyping</h3>
+        <p>Foam, clay and timber models, 3D prints and a full-size chassis.</p>
+      </figure>
+      <figure class="reveal">
+        <div class="pic"><img src="assets/trophy.webp" width="197" height="230" class="cut" alt="The first-place trophy from the chassis race" loading="lazy" decoding="async"></div>
+        <h3>Leading teams</h3>
+        <p>Team leader for 15 peers on a 12-week build that won first place.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="cad" class="section" aria-labelledby="cad-title">
   <div class="wrap">
     <h2 class="section-title center" id="cad-title">CAD skills</h2>
@@ -871,6 +758,28 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
   </div>
 </section>
 
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div class="reveal">
+      <h2 class="section-title" id="about-title">Hi, I'm Agata</h2>
+      <p class="lede">I'm a second-year Product Design student at Aston University who enjoys the process of developing an idea from sketches to prototypes, and then into CAD models.</p>
+      <p>I'm seeking a placement year where I can apply CAD modelling, technical drawing and design-for-manufacture skills to real products. I came to engineering through a strong combination of art, maths and physics, and I enjoy the process in which an idea becomes a reality and turns into something that can be manufactured.</p>
+      <dl class="meta">
+        <dt>Course</dt><dd>BEng Product Design and Innovation</dd>
+        <dt>University</dt><dd>Aston University, Birmingham</dd>
+      </dl>
+      <h3>Fun facts about me</h3>
+      <ul class="facts">
+        <li>I was born in Poland</li>
+        <li>I love my pets</li>
+        <li>I love nature and travel, but the beach is my favourite</li>
+        <li>I'm passionate about art</li>
+      </ul>
+      <a class="btn btn-ink" href="mailto:agata.sitko.m@gmail.com">agata.sitko.m@gmail.com</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer id="contact" class="site-footer dark" aria-labelledby="contact-title">
@@ -893,15 +802,36 @@ figcaption { font-size: var(--fs-body); color: var(--support-dark); margin-top: 
 <a class="to-top" href="#top" aria-label="Back to top">↑</a>
 <script>
 (function () {
-  var v = document.querySelector('.hero-video');
-  if (!v) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
-  var b = document.createElement('button');
-  b.type = 'button'; b.className = 'hero-pause';
-  function label() { var p = v.paused; b.textContent = p ? '▶' : '❚❚'; b.setAttribute('aria-label', p ? 'Play animation' : 'Pause animation'); }
-  b.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
-  v.addEventListener('play', label); v.addEventListener('pause', label);
-  label(); v.parentNode.appendChild(b);
+  // Scroll-spy for the top bar: the section crossing a thin band near the top of the viewport is "current".
+  var links = [].slice.call(document.querySelectorAll('.topbar a[data-spy]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var owner = {}, ids = ['top'];
+  links.forEach(function (a) { a.dataset.spy.split(' ').forEach(function (id) { owner[id] = a; ids.push(id); }); });
+  var els = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var seen = {}, current = null;
+  function set(a) {
+    if (a === current) return;
+    if (current) current.removeAttribute('aria-current');
+    current = a || null;
+    if (current) current.setAttribute('aria-current', 'true');
+  }
+  function update() {
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) { set(owner.contact); return; }
+    var hit = null;
+    els.forEach(function (el) { if (seen[el.id]) hit = el; });   // last one in page order wins at a boundary
+    if (hit) set(owner[hit.id]);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+    update();
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
 })();
 </script>
 </body>

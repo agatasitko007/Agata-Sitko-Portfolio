@@ -11,6 +11,17 @@ Versions below 1.0 are pre-release. Version 1.0 will be the first public release
 - **Undo one version but keep everything after it:** `git revert <commit>`. This adds a new commit that reverses the old one, so history is never lost.
 - **Restore one file from an old version:** `git restore --source v0.2 index.html`, then commit.
 
+## v0.4 · 3 December 2026
+
+Put the work and the 3D model first, so a recruiter sees them in the first screen.
+
+- A short menu bar (Work, About, Skills, CV, Contact) is visible from the start on phone and desktop. It highlights the section you are reading, and still works as plain links without JavaScript. It replaces the side rail.
+- The live 3D MantaSieve model is now the hero image, with the feature buttons and zoom controls under it. The final render shows if the browser has no WebGL or JavaScript. The mouse wheel scrolls the page until you click the model.
+- Each 3D feature now has a real description instead of "Description coming soon".
+- "See my work" goes straight to Selected projects. The projects come first, then skills, CAD and models, then About.
+- Removed the empty photo box. About is now one column.
+- Removed the hero video loop and the duplicate final render in the MantaSieve chapter. The video file stays in `assets/` for now.
+
 ## v0.3.1 · 3 December 2026
 
 Made the repository private until the site is ready to release, and added this changelog with a tag for every earlier version.

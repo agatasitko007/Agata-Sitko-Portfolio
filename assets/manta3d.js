@@ -13,6 +13,8 @@ const ui = fig.querySelector('.v3d-ui');
 const label = fig.querySelector('.v3d-label');
 const live = fig.querySelector('.v3d-live');
 const svg = fig.querySelector('.v3d-line');
+const caption = fig.querySelector('figcaption');
+const descEl = label.querySelector('.v3d-desc');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(hover: none) and (pointer: coarse)').matches;   // phones and tablets only
 
@@ -171,14 +173,14 @@ function openFeature(i) {
   sweepTo(new THREE.Vector3(...h.view), Math.max(3.0, fitDist() * 0.85), () => {
     openId = i;
     label.querySelector('.v3d-name').textContent = h.name;
-    label.querySelector('.v3d-desc').textContent = h.desc;
+    descEl.textContent = h.desc; descEl.hidden = !h.desc;      // no placeholder text when a feature has no description
     label.hidden = false; svg.removeAttribute('hidden');
     drawLine();
     const path = svg.querySelector('path'), len = path.getTotalLength();
     path.style.transition = 'none'; path.style.strokeDasharray = len; path.style.strokeDashoffset = reduce ? 0 : len;
     requestAnimationFrame(() => { path.style.transition = reduce ? 'none' : 'stroke-dashoffset .6s ease-out'; path.style.strokeDashoffset = 0; });
     label.classList.remove('show'); requestAnimationFrame(() => label.classList.add('show'));
-    live.textContent = `${h.name}. ${h.desc}`;
+    live.textContent = h.desc ? `${h.name}. ${h.desc}` : h.name;
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     fig.querySelectorAll('.v3d-feature').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
   });
@@ -218,6 +220,13 @@ function deactivate() { if (!coarse) return; active = false; tap.hidden = false;
 tap.addEventListener('click', () => { activate(); canvas.focus({ preventScroll: true }); });
 new IntersectionObserver((es) => es.forEach((en) => { visible = en.isIntersecting; if (!visible) deactivate(); })).observe(fig);
 
+// the model is the hero image, so the mouse wheel scrolls the page until the visitor clicks the model
+// (trackpad pinch arrives as ctrl + wheel and always zooms)
+let wheelZoom = false;
+canvas.addEventListener('pointerdown', () => { wheelZoom = true; });
+stage.addEventListener('pointerleave', () => { wheelZoom = false; });
+stage.addEventListener('wheel', (e) => { if (!wheelZoom && !e.ctrlKey) e.stopPropagation(); }, { capture: true });
+
 // ---------- loop ----------
 function frame(now) {
   requestAnimationFrame(frame);
@@ -239,7 +248,7 @@ function frame(now) {
     parts.forEach((p) => model.add(new THREE.Mesh(p.geometry, mats[p.name] || mats.body)));
     if (location.search.includes('debug')) window.__v3d = { THREE, model, camera, controls, renderer, scene, syncControls };
     const descs = JSON.parse(fig.dataset.descs || '{}');
-    hotspots = hot.hotspots.map((h) => ({ ...h, p: new THREE.Vector3(...h.p), n: new THREE.Vector3(...h.n), desc: descs[h.id] || 'Description coming soon' }));
+    hotspots = hot.hotspots.map((h) => ({ ...h, p: new THREE.Vector3(...h.p), n: new THREE.Vector3(...h.n), desc: descs[h.id] || '' }));
     const layer = fig.querySelector('.v3d-hotspots');
     buttons = hotspots.map((h, i) => {
       const b = document.createElement('button');
@@ -254,6 +263,9 @@ function frame(now) {
     renderer.render(scene, camera);
     fallback.hidden = true; loading.hidden = true; canvas.hidden = false; layer.hidden = false; ui.hidden = false;
     fig.classList.add('live');
+    caption.textContent = coarse
+      ? 'MantaSieve in 3D. Tap to explore, then drag to spin it, pinch to zoom or pick a feature.'
+      : 'MantaSieve in 3D. Drag to spin it, click it and scroll to zoom, or pick a feature.';
     requestAnimationFrame(frame);
   } catch (err) {
     loading.hidden = true;                                   // keep the still image
