@@ -11,6 +11,18 @@ Versions below 1.0 are pre-release. Version 1.0 will be the first public release
 - **Undo one version but keep everything after it:** `git revert <commit>`. This adds a new commit that reverses the old one, so history is never lost.
 - **Restore one file from an old version:** `git restore --source v0.2 index.html`, then commit.
 
+## v0.10 · 22 December 2026
+
+A rebuilt MantaSieve model in the intro, matched to my final renders.
+
+- The front opening has a smooth rounded lip, a mesh screen in each corner that follows its curve, and a dark open middle.
+- Underneath, the front section is mesh and the panel behind it is the same blue metal as the body. The panel around the main propeller is carbon fibre.
+- The carbon-fibre weave runs unbroken over each wing. The body has a satin brushed finish, and thin part lines mark where the panels meet.
+- The dome has a camera lens inside, and the propellers turn.
+- Marker 1 sits above the camera so it no longer covers it. Markers 2 and 3 moved to the front opening and the mesh underneath. The model slides down when a label opens, so less of it is covered.
+- The model file grew from about 1 MB to 1.5 MB.
+- Files: changed `assets/manta.glb`, `assets/manta3d.js`, `assets/manta_hotspots.json` and `index.html`.
+
 ## v0.9 · 22 December 2026
 
 The rugged speaker is now an interactive 3D model.
