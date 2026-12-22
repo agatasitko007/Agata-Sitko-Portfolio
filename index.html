@@ -177,6 +177,14 @@ a:hover { color: var(--text); }
 .hero .v3d-zoom { margin-left: auto; }
 .btn-sm { min-height: 40px; padding: 4px 12px; font-size: var(--fs-small); border-width: 1px; }
 .hero .viewer3d figcaption { color: #D9D6D3; font-size: var(--fs-small); max-width: none; }
+/* The speaker model in its project banner: wider than a picture, because it opens up sideways */
+#speaker .banner .wrap { max-width: 1280px; grid-template-columns: 1fr 1.5fr; }
+#speaker3d { margin: 0; max-width: none; width: 100%; }
+#speaker3d .v3d-stage { aspect-ratio: 4 / 3; background: radial-gradient(closest-side, #4d555e, rgba(77, 85, 94, 0)); }
+#speaker3d canvas { touch-action: pan-y;   /* swipe up or down to scroll the page, sideways to turn the speaker */
+  mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent); mask-composite: intersect; }   /* soft edges when zoomed in */
+#speaker3d .v3d-ui { gap: var(--s1); justify-content: flex-start; margin-top: var(--s1); }
+#speaker3d figcaption { color: #D9D6D3; font-size: var(--fs-small); max-width: none; }
 .feature-link { font-weight: 600; }
 .v3d-pick { display: none; }
 .v3d-spin { min-width: 40px; padding: 4px 10px; }
@@ -343,7 +351,7 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
 @media (max-width: 960px) {
   .g4, .intro4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .glance { grid-template-columns: repeat(3, 1fr); }
-  .hero .wrap, .banner .wrap { grid-template-columns: 1fr; }
+  .hero .wrap, .banner .wrap, #speaker .banner .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero-art { max-width: 620px; }
 }
 @media (max-width: 760px) {
@@ -651,7 +659,33 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
           <div><dt>Tools</dt><dd>Fusion 360, foam modelling, 3D printing</dd></div>
         </dl>
       </div>
-      <div class="art"><img src="assets/spk_main.webp" width="957" height="756" class="cut drift" alt="Render of the triangular rugged speaker in grey with orange accents" loading="lazy" decoding="async"></div>
+      <figure class="viewer3d" id="speaker3d" data-caption="Drag to turn the speaker. Half a turn takes it apart and a full turn puts it back together.">
+        <div class="v3d-stage">
+          <img src="assets/spk_main.webp" width="957" height="756" class="v3d-fallback cut" alt="Render of the triangular rugged speaker in off-white and dark grey with orange accents" loading="lazy" decoding="async">
+          <canvas hidden tabindex="0" role="img" aria-label="Interactive 3D model of the rugged speaker. Drag it or use the left and right arrow keys to turn it. It comes apart over half a turn and closes again over a full turn. Up and down arrows tilt it, plus and minus zoom."></canvas>
+        </div>
+        <div class="v3d-ui" hidden>
+          <button type="button" class="btn btn-ghost btn-sm v3d-spin" data-act="spin" aria-label="Pause rotation">&#10074;&#10074;</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-act="out" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-act="in" aria-label="Zoom in">+</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-act="reset">Reset view</button>
+        </div>
+        <figcaption>Final render of my rugged speaker.</figcaption>
+      </figure>
+      <script>
+(function () {
+  // Load the speaker model only when the visitor gets near it. If it can't run, the render and its caption stay.
+  var f = document.getElementById('speaker3d');
+  if (!('noModule' in HTMLScriptElement.prototype) || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return;
+    io.disconnect();
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'assets/speaker3d.js';
+    document.body.appendChild(s);
+  }, { rootMargin: '800px 0px' });
+  io.observe(f);
+})();
+      </script>
     </div>
   </div>
   <div class="wrap">
@@ -700,7 +734,6 @@ a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
         <p>Even though my model is relatively simple, that was my aim: I was trying to make a reliable, durable, strong product. Triangles are the symbol of stability, so I explored that idea, along with the kind of person who would need a sturdy speaker, such as builders or anyone with a hands-on job.</p>
         <p>I chose a fairly plain colour scheme with orange accents scattered through it. Most rugged products use basic colours like black and grey, with one or two accent colours that draw your attention to different areas.</p>
       </div>
-      <figure class="wide reveal center"><img src="assets/spk_views.webp" width="1203" height="798" class="cut" alt="Renders of the speaker from four angles" loading="lazy" decoding="async"></figure>
     </div>
     <div class="skills">
       <h3>Skills I used</h3>

@@ -11,6 +11,15 @@ Versions below 1.0 are pre-release. Version 1.0 will be the first public release
 - **Undo one version but keep everything after it:** `git revert <commit>`. This adds a new commit that reverses the old one, so history is never lost.
 - **Restore one file from an old version:** `git restore --source v0.2 index.html`, then commit.
 
+## v0.9 · 22 December 2026
+
+The rugged speaker is now an interactive 3D model.
+
+- The model replaces the main render at the top of the speaker section. Dragging it half a turn takes it apart into the ends, screws, speakers, control panel and switch, and a full turn puts it back together. It has pause, zoom and reset buttons and works with the arrow keys.
+- The sheet of four renders under "Design choices" is gone, because the model shows every side.
+- The model loads only when a visitor gets near it. The main render still shows if a browser can't run 3D.
+- Files: new `assets/speaker3d.js`, changed `index.html`, deleted `assets/spk_views.webp`.
+
 ## v0.8.1 · 3 December 2026
 
 Removed the water splash image from behind the 3D model in the intro, so the model stands on its own.
