@@ -11,6 +11,20 @@ Versions below 1.0 are pre-release. Version 1.0 will be the first public release
 - **Undo one version but keep everything after it:** `git revert <commit>`. This adds a new commit that reverses the old one, so history is never lost.
 - **Restore one file from an old version:** `git restore --source v0.2 index.html`, then commit.
 
+## v0.11 · 23 December 2026
+
+A full redesign of the site, with an interactive 3D model for every project.
+
+- New colours on every page: blue background, beige text and dark grey panels.
+- The front page shows the five projects as floating 3D models. The arrows, a swipe or a click bring a project to the front, and pressing it opens the project.
+- Each project now has its own page. The toolbar at the top has Front page, a Projects drop-down list, About, Skills, Contact, CV, Email and LinkedIn.
+- New 3D models of the racing chassis, the smart lamp post and the moulded handle. They can be dragged, zoomed, paused and reset.
+- The lamp post has a glowing lantern and five labels that appear while scrolling.
+- The speaker comes apart while scrolling, and MantaSieve turns to show each feature.
+- Sketches, CAD steps and logbook pages are now full-screen slides that change while scrolling.
+- With reduced motion switched on, the pages show everything without the scroll animations.
+- Files: changed `index.html`. The scripts for the models are inside it, so `assets/manta3d.js`, `assets/speaker3d.js` and the `thumb_` images are no longer used. They are kept for now.
+
 ## v0.10 · 22 December 2026
 
 A rebuilt MantaSieve model in the intro, matched to my final renders.
